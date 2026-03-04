@@ -1,0 +1,389 @@
+/* ================= المتغيرات والألوان ================= */
+:root {
+  --primary-color: #00B4D8; /* اللون السماوي */
+  --primary-dark: #0096B4;
+  --bg-light: #f8f9fa;
+  --border-color: #e5e7eb;
+  --text-main: #1f2937;
+  --text-muted: #9ca3af;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* ================= 1. DESKTOP HEADER (شاشات الكمبيوتر) ================= */
+.header-desktop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: white;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-sm);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.logo-icon-bg {
+  background: linear-gradient(to right, #3b82f6, #2dd4bf);
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+/* شريط البحث */
+.search-bar-container {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 32px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  background-color: #f3f4f6;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 16px 10px 48px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+/* الأزرار اليمين في الديسك توب */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  background-color: #f3f4f6;
+  color: var(--primary-color);
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background-color: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  height: 16px;
+  min-width: 16px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+.btn-sell {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ================= 2. MOBILE TOP (شريط البحث فقط) ================= */
+.header-mobile-top {
+  display: none; /* مخفي في الكمبيوتر */
+  background-color: white;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================= 3. MOBILE BOTTOM NAV (شريط التطبيق) ================= */
+.mobile-bottom-nav {
+  display: none; /* مخفي في الكمبيوتر */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: white;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08); /* ظل ناعم */
+  height: 70px;
+  padding: 0 10px;
+  z-index: 1000;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+/* شبكة من 5 أعمدة لتوزيع الأزرار بالتساوي */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-items: center;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #9ca3af;
+  width: 100%;
+  height: 100%;
+  transition: 0.3s;
+}
+
+.nav-item span {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.nav-item.active {
+  color: var(--primary-color); /* اللون الأزرق عند التفعيل */
+}
+
+/* === زرار البيع العائم (القلب النابض) === */
+.fab-wrapper {
+  position: relative;
+  top: -25px; /* يرفع الزرار لفوق */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* عشان يفضل فوق */
+}
+
+.fab-button {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #00B4D8, #0096B4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 8px 15px rgba(0, 180, 216, 0.4); /* ظل قوي */
+  border: 4px solid #fff; /* حدود بيضاء تفصله عن البار */
+  transition: transform 0.2s;
+}
+
+.fab-button:active {
+  transform: scale(0.95);
+}
+
+/* ================= Responsive Rules ================= */
+@media (max-width: 768px) {
+  .header-desktop { display: none; }
+  .header-mobile-top { display: flex; }
+  .mobile-bottom-nav { display: block; }
+}
+
+
+
+/* زر الدخول في الديسك توب */
+.btn-login-desktop {
+  background: white;
+  border: 1px solid #e5e7eb;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #374151;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.btn-login-desktop:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* صورة المستخدم (Avatar) */
+.nav-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-avatar-placeholder {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+}
+
+/* في الموبايل */
+.nav-avatar-mobile {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ============ 1. شريط التنبيه (Warning Bar) ============ */
+.profile-warning-bar {
+  background-color: #fff3cd;
+  border-bottom: 1px solid #ffeeba;
+  padding: 10px;
+  text-align: center;
+  position: sticky; /* يفضل يكون ثابت فوق */
+  top: 0;
+  z-index: 1001; /* فوق الناف بار */
+}
+
+.warning-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #856404;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.warning-link {
+  color: #856404;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ============ 2. القائمة المنسدلة (Dropdown) ============ */
+.user-menu-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.user-menu-trigger .arrow {
+  color: #64748b;
+  transition: transform 0.2s;
+}
+.user-menu-trigger .arrow.rotate {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 120%;
+  right: 0;
+  background: white;
+  width: 200px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  border: 1px solid #e2e8f0;
+  padding: 8px;
+  z-index: 1000;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  transition: 0.2s;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-weight: 500;
+}
+
+.dropdown-item:hover {
+  background: #f1f5f9;
+  color: #0ea5e9;
+}
+
+.dropdown-item.logout {
+  color: #ef4444;
+}
+.dropdown-item.logout:hover {
+  background: #fef2f2;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 6px 0;
+}
+
+/* ============ 3. تحديثات عامة ============ */
+.nav-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-avatar-mobile {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}

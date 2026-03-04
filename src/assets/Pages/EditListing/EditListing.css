@@ -1,0 +1,211 @@
+/* =========================================
+   🌟 Edit Listing Page Styles 🌟
+   ========================================= */
+
+/* Loader */
+.el-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+}
+
+/* Wrapper & Container */
+.el-wrapper {
+  background-color: #f4f7fa;
+  min-height: calc(100vh - 70px);
+  padding: 40px 20px 60px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  direction: ltr;
+}
+
+.el-container {
+  max-width: 650px; /* حجم مثالي للفورم عشان متكونش ممطوطة */
+  margin: 0 auto;
+}
+
+/* 🌟 Back Button 🌟 */
+.el-back-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.el-back-btn:hover {
+  color: #00B4D8;
+  transform: translateX(-5px); /* حركة خفيفة لليسار */
+}
+
+/* 🌟 Main Card 🌟 */
+.el-card {
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f1f5f9;
+}
+
+.el-card h2 {
+  margin: 0 0 25px 0;
+  color: #0f172a;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+/* Success Message */
+.el-success-msg {
+  background: #d1fae5;
+  color: #059669;
+  padding: 16px 20px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  border: 1px solid #a7f3d0;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🌟 Form Layout & Inputs 🌟 */
+.el-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.el-row {
+  display: flex;
+  gap: 20px;
+}
+
+.el-row .el-form-group {
+  flex: 1;
+}
+
+.el-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.el-form-group label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.el-form-group input, 
+.el-form-group select, 
+.el-form-group textarea {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.el-form-group input:focus, 
+.el-form-group select:focus, 
+.el-form-group textarea:focus {
+  border-color: #00B4D8;
+  background-color: white;
+  box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.15); /* هالة زرقاء خفيفة عند الكتابة */
+}
+
+/* تظبيط سهم الـ Select */
+.el-form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748b%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px top 50%;
+  background-size: 12px auto;
+  padding-right: 40px;
+}
+
+.el-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* 🌟 Submit Button 🌟 */
+.el-submit-btn {
+  margin-top: 10px;
+  background: #00B4D8;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.el-submit-btn:hover:not(:disabled) {
+  background: #0284c7;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 180, 216, 0.3);
+}
+
+.el-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.el-submit-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   📱 Mobile Responsiveness
+   ========================================= */
+@media (max-width: 768px) {
+  .el-wrapper {
+    padding: 25px 15px 40px;
+  }
+
+  .el-card {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .el-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  /* تحويل الحقول اللي جنب بعض لعمود في الشاشات الصغيرة */
+  .el-row {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .el-submit-btn {
+    padding: 15px;
+  }
+}

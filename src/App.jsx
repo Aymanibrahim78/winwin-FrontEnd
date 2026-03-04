@@ -1,0 +1,87 @@
+import { useState } from 'react'
+
+import HomePage from './assets/Pages/HomePage/HomePage'
+import Navbar from './assets/components/shared/Navbar/Navbar'
+import Footer from './assets/components/shared/Footer/Footer'
+import AddProduct from './assets/Pages/AddProduct/AddProduct'
+import ProductCardInHome from './assets/components/ProductCardInHome/ProductCardInHome'
+import ProductDetails from './assets/Pages/ProductDetails/ProductDetails'
+import ProfileDetails from './assets/Pages/ProfileDetails/ProfileDetails'
+import Login from './/assets/Pages/Auth/Login'
+import Signup from './assets/Pages/Auth/Signup'
+import CompleteProfile from './assets/Pages/CompleteProfile/CompleteProfile'
+import SellerProfile from './assets/Pages/SellerProfile/SellerProfile'
+import CategoryPage from './assets/Pages/CategoryPage/CategoryPage'
+import CategoriesPage from './assets/Pages/CategoriesPage/CategoriesPage'
+import MyListings from './assets/Pages/MyListings/MyListings'
+import EditListing from './assets/Pages/EditListing/EditListing'
+import SavedItems from './assets/Pages/SavedItems/SavedItems'
+import Market from './assets/Pages/Market/Market'
+import NotFound from './assets/Pages/NotFound/NotFound'
+import About from './assets/Pages/About/About'
+import Safety from './assets/Pages/Safety/Safety'
+import Contact from './assets/Pages/Contact/Contact'
+import FAQ from './assets/Pages/FAQ/FAQ'
+
+import Chat from './assets/Pages/Chat/Chat'
+import { Route, Routes } from 'react-router'
+
+// import NotFoundPage from './assets/Pages/NotFound/NotFound.jsx'
+
+
+
+function App() {
+ 
+
+  return (
+    <>
+
+
+
+  
+  <Navbar/>
+
+
+
+
+<Routes>
+ <Route path='/' element={<HomePage/>}/> 
+<Route path='/home' element={<HomePage/>}/>
+<Route path="/product/:id" element={<ProductDetails />} />
+{/* <Route path="/sell" element={<AddProduct />} /> */}
+<Route path="/ProfileDetails" element={<ProfileDetails />} />
+{/* <Route path='*' element={<NotFound/>}/>  */}
+
+<Route path="/login" element={<Login />} />
+<Route path="/signup" element={<Signup />} />
+<Route path="/complete-profile" element={<CompleteProfile />} />
+{/* <Route path="/seller/:id" element={<SellerProfile />} />
+<Route path="/chat" element={<Chat/>} />
+<Route path="/category/:categoryName" element={<CategoryPage/>} />
+<Route path="/categories" element={<CategoriesPage />} />
+<Route path="/market" element={<Market />} /> */}
+
+
+{/* <Route path="/my-listings" element={<MyListings />} />
+<Route path="/edit-listing/:id" element={<EditListing />} />
+<Route path="/saved-items" element={<SavedItems />} /> */}
+555
+
+{/* <Route path="/about" element={<About />} />
+<Route path="/Safety" element={<Safety />} />
+<Route path="/Contact" element={<Contact />} />
+<Route path="/FAQ" element={<FAQ />} /> */}
+</Routes>
+
+
+
+
+<Footer/>
+  
+
+    
+    </>
+  )
+}
+
+export default App

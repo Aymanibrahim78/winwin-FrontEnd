@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فك الشفرة السرية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        body {
+            background-color: #2c3e50;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            background: linear-gradient(145deg, #bdc3c7, #2c3e50);
+            border-radius: 15px;
+            padding: 20px;
+            width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid #95a5a6;
+        }
+
+        .screen {
+            background-color: #ecf0f1;
+            border: 4px inset #bdc3c7;
+            border-radius: 8px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .screen-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: #2c3e50;
+            letter-spacing: 10px;
+        }
+
+        .lock-icon {
+            position: absolute;
+            left: 10px;
+            font-size: 40px;
+            color: #e74c3c;
+        }
+
+        .history {
+            background: #34495e;
+            border-radius: 8px;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .history-item {
+            background: #2c3e50;
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            border-right: 4px solid #f1c40f;
+        }
+
+        .history-item.win {
+            border-right-color: #2ecc71;
+            background: #27ae60;
+        }
+
+        .guess-nums {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            background: linear-gradient(to bottom, #7f8c8d, #95a5a6);
+            border: none;
+            padding: 15px;
+            font-size: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px #566573;
+            color: #fff;
+            transition: transform 0.1s;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 #566573;
+        }
+
+        .btn-check {
+            grid-column: span 3;
+            background: linear-gradient(to bottom, #2ecc71, #27ae60);
+            box-shadow: 0 4px #1e8449;
+        }
+        
+        .btn-clear {
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            box-shadow: 0 4px #922b21;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* Scrollbar styles */
+        .history::-webkit-scrollbar { width: 8px; }
+        .history::-webkit-scrollbar-track { background: #2c3e50; }
+        .history::-webkit-scrollbar-thumb { background: #7f8c8d; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div class="screen">
+        <div class="lock-icon" id="lockIcon">🔒</div>
+        <div class="screen-text" id="display">_ _ _</div>
+    </div>
+
+    <div class="history" id="historyLog">
+        <div style="text-align: center; color: #bdc3c7; font-size: 0.8rem;">ابـدأ التخميـن...</div>
+    </div>
+
+    <div class="keypad">
+        <button onclick="addNumber(1)">1</button>
+        <button onclick="addNumber(2)">2</button>
+        <button onclick="addNumber(3)">3</button>
+        <button onclick="addNumber(4)">4</button>
+        <button onclick="addNumber(5)">5</button>
+        <button onclick="addNumber(6)">6</button>
+        <button onclick="addNumber(7)">7</button>
+        <button onclick="addNumber(8)">8</button>
+        <button onclick="addNumber(9)">9</button>
+        <button class="btn-clear" onclick="clearInput()">مسح</button>
+        <button onclick="addNumber(0)">0</button>
+        <button class="btn-check" onclick="checkGuess()">تحقق 🔓</button>
+    </div>
+</div>
+
+<script>
+    // الرقم السري العشوائي (3 خانات مختلفة)
+    let secretCode = generateSecretCode();
+    let currentInput = "";
+    const display = document.getElementById('display');
+    const historyLog = document.getElementById('historyLog');
+    const lockIcon = document.getElementById('lockIcon');
+
+    // دالة لتوليد رقم سري من 3 أرقام غير مكررة
+    function generateSecretCode() {
+        let digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        let code = "";
+        for (let i = 0; i < 3; i++) {
+            const randomIndex = Math.floor(Math.random() * digits.length);
+            code += digits[randomIndex];
+            digits.splice(randomIndex, 1); // عشان ميتكررش الرقم
+        }
+        console.log("Secret Code (For testing): " + code); 
+        return code;
+    }
+
+    function addNumber(num) {
+        if (currentInput.length < 3) {
+            currentInput += num;
+            updateDisplay();
+        }
+    }
+
+    function clearInput() {
+        currentInput = "";
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        let text = "";
+        for(let i=0; i<3; i++) {
+            text += currentInput[i] ? currentInput[i] + " " : "_ ";
+        }
+        display.innerText = text.trim();
+    }
+
+    function checkGuess() {
+        if (currentInput.length !== 3) return;
+
+        // حساب النتيجة (Bulls & Cows Logic)
+        let correctPlace = 0;
+        let wrongPlace = 0;
+
+        for (let i = 0; i < 3; i++) {
+            if (currentInput[i] === secretCode[i]) {
+                correctPlace++;
+            } else if (secretCode.includes(currentInput[i])) {
+                wrongPlace++;
+            }
+        }
+
+        // صياغة الرسالة زي الصورة
+        let message = "";
+        if (correctPlace === 3) {
+            message = "مبروك! فتحت القفل 🎉";
+            lockIcon.innerText = "🔓";
+            lockIcon.style.color = "#2ecc71";
+            addToHistory(currentInput, message, true);
+            // تعطيل اللعب بعد الفوز
+            document.querySelector('.keypad').style.pointerEvents = "none";
+            return;
+        } 
+        
+        if (correctPlace === 0 && wrongPlace === 0) {
+            message = "جميع الأرقام غير صحيحة";
+        } else {
+            let parts = [];
+            if (correctPlace > 0) parts.push(`${correctPlace} صحيح في مكانه`);
+            if (wrongPlace > 0) parts.push(`${wrongPlace} صحيح مكان خطأ`);
+            message = parts.join(" و ");
+        }
+
+        addToHistory(currentInput, message, false);
+        clearInput();
+    }
+
+    function addToHistory(guess, msg, isWin) {
+        const item = document.createElement('div');
+        item.className = `history-item ${isWin ? 'win' : ''}`;
+        item.innerHTML = `
+            <span class="guess-nums">${guess}</span>
+            <span>${msg}</span>
+        `;
+        historyLog.prepend(item);
+    }
+</script>
+
+</body>
+</html>

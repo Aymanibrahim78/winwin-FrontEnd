@@ -1,0 +1,185 @@
+/* ================= متغيرات الكارد ================= */
+.product-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px); /* يطلع لفوق سنة لما تقف عليه */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary-color);
+}
+
+/* صورة المنتج */
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 200px; /* ارتفاع ثابت للصورة */
+  background-color: #f3f4f6;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* عشان الصورة تملا المكان من غير ما تمط */
+}
+
+/* بادج الحالة (مستعمل/جديد) */
+.card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #374151;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* زرار القلب (المفضلة) */
+.card-like-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: 0.2s;
+}
+
+.card-like-btn:hover {
+  color: red;
+  transform: scale(1.1);
+}
+
+/* تفاصيل المنتج */
+.card-details {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* يظهر نقط ... لو الاسم طويل */
+}
+
+.card-price {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* =========================================
+   SKELETON LOADING ANIMATION (السحر هنا)
+   ========================================= */
+.skeleton {
+  background: #e5e7eb; /* لون رمادي فاتح */
+  /* التدرج اللوني اللي بيتحرك عشان يعمل شكل اللمعة */
+  background-image: linear-gradient(
+    to right,
+    #e5e7eb 0%,
+    #f3f4f6 20%,
+    #e5e7eb 40%,
+    #e5e7eb 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 200% 100%; 
+  animation: shimmer 1.5s infinite linear; /* سرعة الأنيميشن */
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* تنسيقات خاصة للـ Skeleton Card */
+.skeleton-card {
+  border: 1px solid #f3f4f6;
+  border-radius: 16px;
+  padding-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 200px;
+  border-radius: 16px 16px 0 0;
+}
+
+.skeleton-text {
+  height: 16px;
+  margin: 0 12px;
+}
+
+.skeleton-text.short {
+  width: 40%;
+}
+
+.skeleton-text.long {
+  width: 80%;
+}
+
+/* تنسيق شريطة تم البيع */
+.card-image-wrapper {
+  position: relative;
+  overflow: hidden; /* مهم جداً عشان الشريطة ماتطلعش بره حدود الصورة */
+}
+
+.sold-ribbon {
+  position: absolute;
+  top: 12px;
+  left: -35px; /* بنخرجها بره شوية عشان لما تلف تاخد الزاوية */
+  background: #ef4444; /* اللون الأحمر التحذيري */
+  color: white;
+  padding: 5px 35px;
+  transform: rotate(-45deg); /* السر هنا في الزاوية */
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* تأثير خافت للكارت المتباع */
+.product-card.sold-out {
+  opacity: 0.8;
+}
+
+.product-card.sold-out .card-image {
+  filter: grayscale(0.4); /* بيخلي الصورة باهتة شوية عشان يبان إنه خلاص راح */
+}

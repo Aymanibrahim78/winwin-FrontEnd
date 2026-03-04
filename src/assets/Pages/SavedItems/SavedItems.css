@@ -1,0 +1,74 @@
+/* Loader */
+.si-loader { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 60vh; 
+  flex: 1; 
+}
+
+/* Header */
+.si-header {
+  margin-bottom: 30px;
+}
+
+.si-header h2 {
+  margin: 0 0 5px;
+  color: #0f172a;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.si-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* Empty State */
+.si-empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 20px;
+  border: 1px dashed #cbd5e1;
+  color: #64748b;
+}
+
+.si-empty-state h3 {
+  color: #0f172a;
+  margin: 20px 0 10px;
+  font-size: 1.4rem;
+}
+
+.si-explore-btn {
+  margin-top: 20px;
+  background: #00B4D8;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.si-explore-btn:hover {
+  background: #0284c7;
+  transform: translateY(-2px);
+}
+
+/* Grid for Product Cards */
+.si-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+/* Mobile responsiveness (Sidebar vs Content happens in ProfileDetails layout mostly) */
+@media (max-width: 768px) {
+  .si-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+  }
+}

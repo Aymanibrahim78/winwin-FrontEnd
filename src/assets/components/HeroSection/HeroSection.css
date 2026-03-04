@@ -1,0 +1,261 @@
+/* ================= إعدادات السكشن ================= */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background-color: white;
+  padding: 80px 20px;
+  min-height: 100vh; /* ياخد معظم الشاشة */
+  display: flex;
+  align-items: center;
+}
+
+/* ================= الخلفية (Blobs) ================= */
+/* البقع اللونية الضبابية في الخلفية */
+.hero-blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(80px); /* ضبابية عالية */
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.blob-teal {
+  background-color: #ccfbf1; /* لون تركواز فاتح */
+  top: -100px;
+  left: -100px;
+}
+
+.blob-blue {
+  background-color: #dbeafe; /* لون أزرق فاتح */
+  bottom: -100px;
+  right: -100px;
+}
+
+/* ================= المحتوى (Container) ================= */
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 50px;
+  position: relative;
+  z-index: 10; /* عشان الكلام يبقى فوق الخلفية */
+  width: 100%;
+}
+
+/* في الشاشات الكبيرة نقسمها نصين */
+@media (min-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+/* ================= الجزء النصي (Left Side) ================= */
+.hero-content {
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .hero-content {
+    text-align: left;
+  }
+}
+
+/* البادج الصغير فوق العنوان */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f0fdfa;
+  color: #0d9488;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 24px;
+  border: 1px solid #ccfbf1;
+}
+
+/* العنوان الرئيسي */
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #111827;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}
+
+/* التدرج اللوني للنص (Gradient Text) */
+.highlight-text {
+  display: block; /* ينزل سطر جديد */
+  background: linear-gradient(to right, #2563eb, #2dd4bf); /* من أزرق لتركواز */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; /* النص شفاف عشان الخلفية تبان */
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 992px) {
+  .hero-description {
+    margin-left: 0;
+  }
+}
+
+/* ================= الأزرار ================= */
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+@media (min-width: 576px) {
+  .hero-buttons {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-buttons {
+    justify-content: flex-start;
+  }
+}
+
+.btn-primary-gradient {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(to right, #2563eb, #00B4D8);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+
+.btn-secondary-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: white;
+  color: #1f2937;
+  border: 2px solid #e5e7eb;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn-secondary-outline:hover {
+  border-color: #00B4D8;
+  color: #00B4D8;
+}
+
+/* ================= الصور العائمة (Right Side Animation) ================= */
+.hero-visuals {
+  position: relative;
+  height: 500px;
+  display: none; /* مخفي في الموبايل */
+}
+
+@media (min-width: 992px) {
+  .hero-visuals {
+    display: block;
+  }
+}
+
+/* الدائرة الخلفية النابضة */
+.pulsing-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(to top right, #dbeafe, #ccfbf1);
+  border-radius: 50%;
+  animation: pulse-slow 6s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* كلاس عام للصور الطائرة */
+.floating-card {
+  position: absolute;
+  border-radius: 20px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  object-fit: cover;
+  z-index: 2;
+  border: 4px solid white;
+}
+
+/* الصورة 1: اللابتوب (الكبيرة) */
+.float-1 {
+  width: 280px;
+  height: 280px;
+  top: 50%;
+  left: 50%;
+  margin-top: -140px; /* نص الطول */
+  margin-left: -140px; /* نص العرض */
+  transform: rotate(-6deg);
+  animation: float 4s ease-in-out infinite;
+}
+
+/* الصورة 2: الموبايل (فوق يمين) */
+.float-2 {
+  width: 160px;
+  height: 160px;
+  top: 40px;
+  right: 40px;
+  transform: rotate(12deg);
+  animation: float 5s ease-in-out infinite 1s; /* تأخير 1 ثانية */
+}
+
+/* الصورة 3: البلايستيشن (تحت شمال) */
+.float-3 {
+  width: 180px;
+  height: 180px;
+  bottom: 40px;
+  left: 40px;
+  transform: rotate(-15deg);
+  animation: float 6s ease-in-out infinite 0.5s;
+}
+
+/* ================= Keyframes (الأنيميشن) ================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--rotation)); }
+  50% { transform: translateY(-20px) rotate(var(--rotation)); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.5; }
+}

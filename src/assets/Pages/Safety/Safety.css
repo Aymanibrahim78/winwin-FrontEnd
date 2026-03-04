@@ -1,0 +1,238 @@
+/* =========================================
+   🌟 Safety Page - Empathy & Trust Styles (LTR) 🌟
+   ========================================= */
+
+.safety-wrapper {
+  background-color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', sans-serif; 
+  overflow: hidden;
+  direction: ltr; /* اللغة إنجليزي */
+}
+
+/* --- 🌟 Hero Section 🌟 --- */
+.safety-hero {
+  position: relative;
+  padding: 100px 20px 80px;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.safety-hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.pulsing-shield {
+  width: 120px;
+  height: 120px;
+  background: rgba(38, 186, 212, 0.1);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 30px;
+  animation: gentlePulse 3s infinite ease-in-out;
+  box-shadow: 0 0 30px rgba(38, 186, 212, 0.2);
+}
+
+@keyframes gentlePulse {
+  0% { transform: scale(1); box-shadow: 0 0 20px rgba(38, 186, 212, 0.2); }
+  50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(38, 186, 212, 0.4); }
+  100% { transform: scale(1); box-shadow: 0 0 20px rgba(38, 186, 212, 0.2); }
+}
+
+.safety-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.text-cyan {
+  color: #26bad4;
+}
+
+.safety-hero p {
+  font-size: 1.25rem;
+  color: #64748b;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Shapes Background */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 1;
+  opacity: 0.5;
+}
+.shape-1 {
+  width: 300px; height: 300px; background: #26bad4;
+  top: -100px; right: -50px;
+}
+.shape-2 {
+  width: 250px; height: 250px; background: #3b82f6;
+  bottom: -50px; left: -100px;
+}
+
+/* --- 🌟 Tips Section 🌟 --- */
+.safety-tips-section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.tips-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.tip-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 24px;
+  text-align: left; /* 🌟 محاذاة لليسار للإنجليزي 🌟 */
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  border: 1px solid #f1f5f9;
+  transition: all 0.4s ease;
+  animation: slideUpFade 0.8s ease backwards;
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tip-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(38, 186, 212, 0.12);
+  border-color: rgba(38, 186, 212, 0.3);
+}
+
+.tip-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  background: #f8fafc;
+  color: #26bad4;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  transition: 0.4s ease;
+}
+
+.tip-card:hover .tip-icon-wrapper {
+  background: #26bad4;
+  color: white;
+  transform: scale(1.1) rotate(5deg); /* 🌟 تعديل الدوران للناحية التانية 🌟 */
+}
+
+.tip-card h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 15px;
+}
+
+.tip-card p {
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.card-border-glow {
+  position: absolute;
+  bottom: 0; left: 0; width: 0%; height: 4px;
+  background: #26bad4;
+  transition: 0.4s ease;
+}
+.tip-card:hover .card-border-glow { width: 100%; }
+
+/* --- 🌟 Report Section 🌟 --- */
+.safety-report-section {
+  padding: 0 20px 100px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.report-box {
+  background: white;
+  border-radius: 24px;
+  padding: 50px 40px;
+  text-align: center;
+  border: 2px dashed #e2e8f0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+  transition: 0.3s;
+}
+
+.report-box:hover {
+  border-color: #ef4444;
+  background: #fff5f5;
+}
+
+.wobble-icon {
+  margin-bottom: 20px;
+  animation: wobble 2s infinite ease-in-out;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.report-box h2 {
+  font-size: 2rem;
+  color: #0f172a;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.report-box p {
+  color: #64748b;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.report-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none; /* عشان ده Link دلوقتي */
+  transition: 0.3s;
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.2);
+}
+
+.report-btn:hover {
+  background: #dc2626;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(239, 68, 68, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .safety-hero h1 { font-size: 2.5rem; }
+  .safety-hero p { font-size: 1.1rem; }
+  .report-box { padding: 40px 20px; }
+  .report-box h2 { font-size: 1.5rem; }
+}

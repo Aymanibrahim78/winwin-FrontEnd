@@ -1,0 +1,126 @@
+/* ================= ألوان وتنسيقات الفوتر ================= */
+.site-footer {
+  background-color: #111827; /* لون كحلي غامق جداً (Dark Slate) */
+  color: #d1d5db; /* لون نص رمادي فاتح للقراءة */
+  padding: 60px 0 20px;
+  font-family: sans-serif;
+  border-top: 4px solid var(--primary-color, #00B4D8); /* خط أزرق من فوق */
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================= الشبكة (Grid Layout) ================= */
+.footer-grid {
+  display: grid;
+  /* سحر الـ CSS: بيعمل أعمدة تلقائية حسب المساحة */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* ================= العواميد (Columns) ================= */
+.footer-col h3 {
+  color: white;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+/* خط صغير تحت العناوين */
+.footer-col h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 40px;
+  height: 2px;
+  background-color: #00B4D8;
+}
+
+.footer-desc {
+  line-height: 1.6;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* ================= الروابط (Links) ================= */
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-links a:hover {
+  color: #00B4D8; /* يقلب أزرق لما تقف عليه */
+  transform: translateX(5px); /* يتحرك سنة لليمين */
+}
+
+/* ================= السوشيال ميديا ================= */
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-btn:hover {
+  background-color: #00B4D8;
+  transform: translateY(-3px);
+}
+
+/* ================= معلومات الاتصال ================= */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+/* ================= الجزء السفلي (Copyright) ================= */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

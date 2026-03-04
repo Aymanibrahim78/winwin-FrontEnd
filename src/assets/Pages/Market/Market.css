@@ -1,0 +1,194 @@
+/* =========================================
+   🌟 Market Page Styles (High-End UI) 🌟
+   ========================================= */
+.market-wrapper {
+  background-color: #f4f7fa;
+  min-height: calc(100vh - 70px);
+  padding: 30px 20px 60px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.market-container {
+  max-width: 1350px; /* صفحة واسعة تستوعب الفلاتر والمنتجات */
+  margin: 0 auto;
+}
+
+/* --- Top Bar & Sorting --- */
+.market-top-bar {
+  margin-bottom: 30px;
+}
+
+.market-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 15px;
+}
+.market-nav a { color: #00B4D8; text-decoration: none; font-weight: 600; }
+.market-nav .active { color: #0f172a; font-weight: 700; }
+
+.market-title-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.market-title-area h1 { margin: 0; font-size: 2.2rem; color: #0f172a; font-weight: 900; }
+
+.market-sort-box { display: flex; align-items: center; gap: 10px; }
+.sort-label { color: #64748b; font-weight: 600; font-size: 0.95rem; }
+.sort-select-wrapper { position: relative; }
+.sort-select-wrapper select {
+  appearance: none; background: white; border: 1px solid #e2e8f0;
+  padding: 10px 35px 10px 15px; border-radius: 12px; font-family: inherit;
+  font-weight: 700; color: #0f172a; cursor: pointer; outline: none; transition: 0.2s;
+}
+.sort-select-wrapper select:focus { border-color: #00B4D8; }
+.sort-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #64748b; pointer-events: none; }
+
+/* --- Main Layout Grid --- */
+.market-main-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr; /* السايدبار 280 بيكسل والباقي للمنتجات */
+  gap: 30px;
+  align-items: start;
+}
+
+/* =========================================
+   🌟 Sidebar Filters 🌟
+   ========================================= */
+.market-sidebar {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+  border: 1px solid #f1f5f9;
+  position: sticky; /* السحر هنا: ثابت عند النزول */
+  top: 90px; 
+}
+
+.sidebar-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #f1f5f9;
+}
+.sidebar-header h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.2rem; color: #0f172a; }
+.clear-filters-btn {
+  background: #fef2f2; color: #ef4444; border: none; padding: 6px 12px;
+  border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 5px; cursor: pointer; transition: 0.2s;
+}
+.clear-filters-btn:hover { background: #fee2e2; }
+
+.filter-group { margin-bottom: 25px; }
+.filter-group label { display: block; font-weight: 800; color: #0f172a; margin-bottom: 12px; font-size: 0.95rem; }
+
+/* Search Box */
+.search-input-box {
+  position: relative; display: flex; align-items: center;
+}
+.search-input-box svg { position: absolute; left: 12px; }
+.search-input-box input {
+  width: 100%; padding: 12px 12px 12px 38px; border: 1px solid #e2e8f0;
+  border-radius: 12px; background: #f8fafc; font-family: inherit; font-size: 0.95rem; outline: none; transition: 0.2s;
+}
+.search-input-box input:focus { border-color: #00B4D8; background: white; }
+
+/* Categories List */
+.category-list { display: flex; flex-direction: column; gap: 5px; max-height: 250px; overflow-y: auto; padding-right: 5px; }
+.category-list::-webkit-scrollbar { width: 4px; }
+.category-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+.cat-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: 10px; cursor: pointer; color: #64748b; font-weight: 600; font-size: 0.95rem; transition: 0.2s;
+}
+.cat-item:hover { background: #f8fafc; color: #0f172a; }
+.cat-item.active { background: #e0f2fe; color: #00B4D8; font-weight: 800; }
+
+/* Price Range */
+.price-inputs { display: flex; align-items: center; gap: 10px; }
+.price-field { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.price-field span { font-size: 0.8rem; color: #64748b; font-weight: 700; }
+.price-field input {
+  width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;
+  font-family: inherit; outline: none; transition: 0.2s;
+}
+.price-field input:focus { border-color: #00B4D8; }
+.price-divider { color: #94a3b8; font-weight: bold; margin-top: 20px; }
+
+/* Condition Radios (Custom Design) */
+.condition-list { display: flex; flex-direction: column; gap: 12px; }
+.radio-label {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; color: #475569; font-weight: 600; font-size: 0.95rem;
+}
+.radio-label input { display: none; }
+.radio-custom {
+  width: 20px; height: 20px; border: 2px solid #cbd5e1; border-radius: 50%;
+  position: relative; transition: 0.2s;
+}
+.radio-label input:checked + .radio-custom { border-color: #00B4D8; }
+.radio-label input:checked + .radio-custom::after {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 10px; height: 10px; background: #00B4D8; border-radius: 50%;
+}
+
+/* =========================================
+   🌟 Products Area 🌟
+   ========================================= */
+.market-loader { display: flex; justify-content: center; align-items: center; height: 50vh; }
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.market-empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; background: white; padding: 80px 20px; border-radius: 20px;
+  border: 1px dashed #cbd5e1; margin-top: 10px;
+}
+.market-empty-state h2 { color: #0f172a; margin: 20px 0 10px; }
+.market-empty-state p { color: #64748b; margin-bottom: 25px; max-width: 400px; }
+.clear-btn-large {
+  background: #0f172a; color: white; border: none; padding: 12px 25px;
+  border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
+}
+.clear-btn-large:hover { background: #00B4D8; transform: translateY(-2px); }
+
+/* =========================================
+   📱 Mobile Responsiveness
+   ========================================= */
+@media (max-width: 992px) {
+  .market-main-layout {
+    grid-template-columns: 1fr; /* السايدبار يبقى فوق المنتجات في الموبايل */
+  }
+  
+  .market-sidebar {
+    position: relative; top: 0; margin-bottom: 20px;
+  }
+
+  .market-title-area {
+    flex-direction: column; align-items: flex-start; gap: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .market-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+  }
+}
+
+.market-pagination {
+  margin-top: 50px;
+  justify-content: center;
+}
+
+/* لمنع اهتزاز الصفحة عند التحميل */
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+  align-content: start;
+}

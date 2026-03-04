@@ -1,0 +1,263 @@
+/* =========================================
+   🌟 FAQ Premium Styles 🌟
+   ========================================= */
+
+.faq-wrapper {
+  background-color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* --- Hero & Search --- */
+.faq-hero {
+  background: radial-gradient(circle at top center, #0f172a 0%, #020617 100%);
+  color: white;
+  padding: 100px 20px 80px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.badge-glow {
+  display: inline-block;
+  background: rgba(38, 186, 212, 0.1);
+  border: 1px solid rgba(38, 186, 212, 0.3);
+  color: #26bad4;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px rgba(38, 186, 212, 0.2);
+}
+
+.faq-hero h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 40px; }
+.text-cyan { color: #26bad4; }
+
+.faq-search-box {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  transition: 0.3s;
+}
+
+.faq-search-box input {
+  width: 100%;
+  padding: 20px 20px 20px 55px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 1.1rem;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.faq-search-box input::placeholder { color: #94a3b8; }
+
+.faq-search-box input:focus {
+  background: white;
+  color: #0f172a;
+  border-color: #26bad4;
+  box-shadow: 0 0 0 5px rgba(38, 186, 212, 0.2);
+}
+
+.faq-search-box input:focus + .search-icon,
+.faq-search-box input:not(:placeholder-shown) + .search-icon {
+  color: #26bad4;
+}
+
+/* --- Main Layout --- */
+.faq-main {
+  max-width: 1200px;
+  margin: -40px auto 0;
+  padding: 0 20px 60px;
+  position: relative;
+  z-index: 10;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* --- Sidebar Categories --- */
+.faq-sidebar {
+  background: white;
+  padding: 20px;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.category-btn:hover { background: #f8fafc; color: #0f172a; }
+
+.category-btn.active {
+  background: #26bad4;
+  color: white;
+  box-shadow: 0 10px 20px rgba(38, 186, 212, 0.2);
+}
+
+/* --- Accordion (The Magic) --- */
+.category-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 30px;
+}
+
+.accordion-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.accordion-item {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.accordion-item.active {
+  border-color: #26bad4;
+  box-shadow: 0 10px 25px rgba(38, 186, 212, 0.1);
+}
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.accordion-arrow { color: #94a3b8; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+.accordion-item.active .accordion-header { color: #26bad4; }
+.accordion-item.active .accordion-arrow { transform: rotate(180deg); color: #26bad4; }
+
+/* 🌟 Smooth Accordion Animation Trick 🌟 */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.accordion-item.active .accordion-body {
+  grid-template-rows: 1fr;
+}
+
+.accordion-content {
+  overflow: hidden;
+  padding: 0 25px;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.accordion-item.active .accordion-content {
+  padding-bottom: 25px; /* عشان يبعد عن الحافة السفلية */
+}
+
+/* --- Search Results --- */
+.search-results-container {
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+  border: 1px solid #f1f5f9;
+}
+.results-title { font-size: 1.5rem; margin-bottom: 30px; color: #0f172a; }
+.no-results { text-align: center; padding: 50px 0; color: #94a3b8; }
+.no-results p { margin-top: 15px; font-size: 1.1rem; }
+
+/* --- CTA Section --- */
+.faq-cta-section { padding: 40px 20px 100px; }
+.cta-box {
+  max-width: 800px; margin: 0 auto;
+  background: #0f172a; color: white;
+  padding: 50px 40px; border-radius: 24px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: ''; position: absolute;
+  top: -50px; right: -50px; width: 200px; height: 200px;
+  background: #26bad4; border-radius: 50%; filter: blur(80px); opacity: 0.4;
+}
+.cta-icon-wrapper {
+  width: 80px; height: 80px; background: rgba(38, 186, 212, 0.1);
+  border-radius: 50%; display: flex; justify-content: center; align-items: center;
+  margin: 0 auto 20px; border: 2px solid rgba(38, 186, 212, 0.3);
+}
+.cta-box h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 15px; position: relative; z-index: 2;}
+.cta-box p { color: #94a3b8; font-size: 1.1rem; margin-bottom: 30px; position: relative; z-index: 2;}
+
+.support-btn {
+  display: inline-block; background: #26bad4; color: white;
+  padding: 16px 35px; border-radius: 12px; font-weight: 800; font-size: 1.1rem;
+  text-decoration: none; transition: 0.3s; position: relative; z-index: 2;
+  box-shadow: 0 10px 20px rgba(38, 186, 212, 0.3);
+}
+.support-btn:hover { transform: translateY(-3px); background: #1e9cb3; box-shadow: 0 15px 30px rgba(38, 186, 212, 0.4); }
+
+/* Animations */
+.animate-fade-in { animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile */
+@media (max-width: 992px) {
+  .faq-layout { grid-template-columns: 1fr; }
+  .faq-sidebar { flex-direction: row; overflow-x: auto; padding: 15px; }
+  .category-btn { width: auto; white-space: nowrap; }
+  .faq-hero h1 { font-size: 2.5rem; }
+}

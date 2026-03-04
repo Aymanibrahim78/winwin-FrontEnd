@@ -1,0 +1,214 @@
+.all-cat-wrapper {
+  background-color: #f8fafc; /* لون خلفية مريح للعين */
+  min-height: calc(100vh - 70px);
+  padding: 30px 20px 60px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.all-cat-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Breadcrumbs */
+.all-cat-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.all-cat-nav a {
+  color: #00B4D8;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.all-cat-nav a:hover {
+  color: #0284c7;
+}
+
+.all-cat-nav .active {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Header Section */
+.all-cat-header {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+.all-cat-title-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.all-cat-icon-bg {
+  background: #e0f2fe;
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.all-cat-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.all-cat-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* 🌟 Categories Grid 🌟 */
+.all-cat-grid {
+  display: grid;
+  /* المربعات هتظبط نفسها أوتوماتيك حسب حجم الشاشة */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+.all-cat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.all-cat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #00B4D8;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.all-cat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  border-color: #e2e8f0;
+}
+
+.all-cat-card:hover::before {
+  transform: scaleX(1);
+}
+
+.all-cat-card-icon {
+  background: #f8fafc;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: 0.3s ease;
+}
+
+.all-cat-card:hover .all-cat-card-icon {
+  background: #e0f2fe;
+  transform: scale(1.05);
+}
+
+.all-cat-card-name {
+  margin: 0 0 15px 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.all-cat-explore {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  opacity: 0; /* مخفي في العادي */
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.all-cat-card:hover .all-cat-explore {
+  opacity: 1; /* بيظهر لما تقف عليه بالماوس */
+  transform: translateY(0);
+  color: #00B4D8;
+}
+
+/* 📱 Mobile Responsiveness */
+@media (max-width: 768px) {
+  .all-cat-header {
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+  
+  .all-cat-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .all-cat-title-row {
+    gap: 15px;
+  }
+  
+  .all-cat-icon-bg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .all-cat-grid {
+    /* في الموبايل هنصغر المربعات شوية عشان تاخد 2 جنب بعض */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+  }
+
+  .all-cat-card {
+    padding: 20px 15px;
+  }
+
+  .all-cat-card-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+  }
+
+  .all-cat-card-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .all-cat-card-name {
+    font-size: 1rem;
+    margin-bottom: 0;
+  }
+
+  .all-cat-explore {
+    display: none; /* بنخفي كلمة Explore في الموبايل للتبسيط */
+  }
+}
