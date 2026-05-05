@@ -1,0 +1,118 @@
+/* =========================================
+   🌟 CATEGORY ROW SLIDER CSS 🌟
+   ========================================= */
+
+.cr-section {
+  padding: 20px 20px 50px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.cr-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.cr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.cr-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cr-icon-box {
+  padding: 10px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.cr-title-wrapper:hover .cr-icon-box {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.cr-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+/* SEE ALL BUTTON */
+.cr-see-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+/* =========================================
+   🌟 SWIPER CUSTOMIZATION (PREMIUM ARROWS) 🌟
+   ========================================= */
+
+.cr-slider-wrapper {
+  position: relative;
+  padding: 10px 5px 20px; /* مساحة للـ Shadow بتاع الكروت */
+  margin: 0 -5px; /* تعويض البادينج الجانبي */
+}
+
+/* تعديل زراير التحريك بتاعت Swiper لتكون شكلها شيك جداً */
+.cr-swiper .swiper-button-next,
+.cr-swiper .swiper-button-prev {
+  background-color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border: 1px solid #f1f5f9;
+  color: #0f172a; /* لون السهم غامق */
+  transition: 0.2s;
+}
+
+.cr-swiper .swiper-button-next:hover,
+.cr-swiper .swiper-button-prev:hover {
+  background-color: #26bad4;
+  color: white;
+  border-color: #26bad4;
+  transform: scale(1.1);
+}
+
+/* تصغير حجم السهم نفسه اللي جوه الزرار */
+.cr-swiper .swiper-button-next::after,
+.cr-swiper .swiper-button-prev::after {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* لو العميل في أول سلايد أو آخر سلايد، الزرار بيختفي بشياكة */
+.cr-swiper .swiper-button-disabled {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .cr-section { padding: 10px 15px 40px; }
+  .cr-title { font-size: 1.4rem; }
+  /* في الموبايل بنخفي زراير التحريك عشان العميل بيسحب بصباعه */
+  .cr-swiper .swiper-button-next,
+  .cr-swiper .swiper-button-prev {
+    display: none;
+  }
+}

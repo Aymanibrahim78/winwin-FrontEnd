@@ -1,89 +1,173 @@
-/* ================= الحاوية الرئيسية ================= */
-.categories-section {
-  padding: 20px 0;
-  background-color: transparent; /* خلفية شفافة عشان تندمج */
+/* =========================================
+   🌟 PREMIUM CATEGORIES SECTION 🌟
+   ========================================= */
+
+.premium-categories-section {
+  padding: 40px 0;
+  background-color: transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.categories-title {
-  font-size: 1.25rem;
-  font-weight: bold;
-  margin-bottom: 16px;
-  padding: 0 20px; /* محاذاة مع باقي الموقع */
-  color: #1f2937;
+/* --- Header --- */
+.cat-header-wrapper {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
+  padding: 0 20px;
+  margin-bottom: 25px;
 }
 
-.view-all {
-  font-size: 0.9rem;
-  color: var(--primary-color, #00B4D8);
-  text-decoration: none;
-  font-weight: 600;
+.cat-section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.5px;
 }
 
-/* ================= شريط السكرول (The Scrolling Strip) ================= */
-.categories-scroll-container {
+.cat-view-all-btn {
   display: flex;
-  gap: 16px; /* مسافة بين الكروت */
-  overflow-x: auto; /* السماح بالسكرول الأفقي */
-  padding: 10px 20px 20px 20px; /* مسافات داخلية عشان الظل ميتأكلش */
-  scroll-behavior: smooth; /* حركة ناعمة */
-  
-  /* إخفاء شريط التمرير (Scrollbar Hiding Magic) */
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #26bad4;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.2s;
 }
 
-/* إخفاء الشريط في كروم وسفاري */
-.categories-scroll-container::-webkit-scrollbar {
+.cat-view-all-btn:hover {
+  color: #1fa4bd;
+  transform: translateX(3px);
+}
+
+/* --- Scroll Track (Magic Mobile Scrolling) --- */
+.cat-scroll-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 20px 30px 20px; /* مساحة للظل من تحت */
+  scroll-behavior: smooth;
+  
+  /* سحب الموبايل الذكي (بيخلي الكارت يقف في مكانه بالظبط) */
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  
+  /* إخفاء شريط التمرير المزعج */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cat-scroll-track::-webkit-scrollbar {
   display: none;
 }
 
-/* ================= كارت القسم (The Category Card) ================= */
-.cat-card {
+/* --- Modern Category Card --- */
+.cat-modern-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 90px; /* عرض ثابت عشان ميكشش */
+  gap: 12px;
+  min-width: 100px; /* عرض مريح */
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.2s;
+  scroll-snap-align: start; /* النقطة اللي السكرول هيقف عندها */
+  position: relative;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.cat-card:hover {
-  transform: translateY(-5px); /* حركة لفوق عند الماوس */
+.cat-modern-card:hover {
+  transform: translateY(-8px);
 }
 
-/* الدائرة اللي فيها الأيقونة */
-.cat-icon-box {
-  width: 65px;
-  height: 65px;
-  background-color: white;
-  border-radius: 50%; /* دائرة كاملة */
+/* Squircle Icon Box (شكل أيقونات أبل) */
+.cat-icon-squircle {
+  width: 80px;
+  height: 80px;
+  background: #ffffff;
+  border-radius: 22px; /* مش دائرة كاملة، ده Squircle */
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* ظل خفيف */
-  border: 1px solid #f3f4f6;
-  transition: all 0.3s ease;
+  position: relative;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
+  transition: 0.3s ease;
+  z-index: 2;
+  overflow: hidden;
 }
 
-.cat-card:hover .cat-icon-box {
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
-  border-color: var(--primary-color, #00B4D8);
+/* الوهج الخلفي الملون اللي بيظهر لما تقف بالماوس */
+.cat-icon-bg-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--cat-color);
+  opacity: 0;
+  transition: 0.3s ease;
+  z-index: -1;
 }
 
-.cat-name {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #4b5563;
+/* الأيقونة نفسها */
+.cat-icon-svg {
+  color: var(--cat-color);
+  transition: 0.3s ease;
+}
+
+/* تأثيرات الهوفر (Hover Magic) */
+.cat-modern-card:hover .cat-icon-squircle {
+  border-color: transparent;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+.cat-modern-card:hover .cat-icon-bg-glow {
+  opacity: 0.1; /* بيعمل خلفية شفافة بلون الأيقونة */
+}
+
+.cat-modern-card:hover .cat-icon-svg {
+  transform: scale(1.1);
+}
+
+/* Category Text */
+.cat-name-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #475569;
   text-align: center;
-  white-space: nowrap; /* منع النص ينزل سطرين */
+  white-space: nowrap;
+  transition: 0.2s;
 }
 
-.cat-card:hover .cat-name {
-  color: var(--primary-color, #00B4D8);
+.cat-modern-card:hover .cat-name-text {
+  color: #0f172a;
+}
+
+/* =========================================
+   📱 MOBILE RESPONSIVENESS 📱
+   ========================================= */
+@media (max-width: 768px) {
+  .premium-categories-section {
+    padding: 20px 0;
+  }
+  
+  .cat-section-title {
+    font-size: 1.3rem;
+  }
+  
+  .cat-icon-squircle {
+    width: 70px;
+    height: 70px;
+    border-radius: 18px;
+  }
+  
+  .cat-modern-card {
+    min-width: 85px;
+    gap: 8px;
+  }
+  
+  .cat-name-text {
+    font-size: 0.85rem;
+  }
 }

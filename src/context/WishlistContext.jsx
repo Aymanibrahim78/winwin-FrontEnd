@@ -27,7 +27,7 @@ export const WishlistProvider = ({ children }) => {
     fetchWishlist();
   }, [currentUser]);
 
-  // دالة الإضافة والإزالة (Toggle)
+  // دالة الإضافة والإزالة (Toggle)***************************************
   const toggleSave = async (productId) => {
     if (!currentUser) {
       alert("Please login to save items.");
@@ -64,6 +64,7 @@ export const WishlistProvider = ({ children }) => {
       }
     }
   };
+
 
   return (
     <WishlistContext.Provider value={{ savedItems, toggleSave }}>

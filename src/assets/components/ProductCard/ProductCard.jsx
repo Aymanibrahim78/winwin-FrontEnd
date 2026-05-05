@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { useWishlist } from '../../../context/WishlistContext'; 
 
 const ProductCard = ({ product }) => {
-  // 🌟 ضفنا isSold هنا عشان نستقبلها من الأب 🌟
   const { id, title, price, image, location, timeAgo, condition, isSold } = product;
   
   const { savedItems, toggleSave } = useWishlist();
@@ -16,52 +15,66 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    // 🌟 ضفنا class ديناميكي "sold-out" لو المنتج متباع 🌟
-    <Link to={`/product/${id}`} className={`product-card ${isSold ? 'sold-out' : ''}`}>
-      <div className="card-image-wrapper">
-        <img src={image} alt={title} className="card-image" />
+    <Link to={`/product/${id}`} className={`premium-product-card ${isSold ? 'is-sold-state' : ''}`}>
+      
+      {/* 🌟 صورة المنتج بإطار فخم 🌟 */}
+      <div className="ppc-image-container">
+        <img src={image} alt={title} className="ppc-image" />
         
-        {/* 🌟 شريطة SOLD الأسطورية 🌟 */}
+        {/* البادج بتاع الحالة (جديد/مستعمل) */}
+        <div className="ppc-condition-badge">{condition}</div>
+
+        {/* 🌟 تأثير الـ Sold Out الزجاجي الحديث 🌟 */}
         {isSold && (
-          <div className="sold-ribbon">
-            <span>SOLD</span>
+          <div className="ppc-sold-overlay">
+            <span className="sold-text">SOLD OUT</span>
           </div>
         )}
-        
-        <span className="card-badge">{condition}</span>
-        
+
+        {/* زرار القلب */}
         <button 
-          className="card-like-btn" 
+          className="ppc-heart-btn" 
           onClick={handleSaveClick}
           style={{
-            background: isSaved ? '#fef2f2' : 'white',
-            borderColor: isSaved ? '#fecaca' : 'transparent'
+            background: isSaved ? '#fef2f2' : 'rgba(255, 255, 255, 0.85)',
+            borderColor: isSaved ? '#fecaca' : 'transparent',
+            backdropFilter: 'blur(4px)'
           }}
         >
           <Heart 
             size={18} 
             fill={isSaved ? "#ef4444" : "transparent"} 
-            color={isSaved ? "#ef4444" : "#64748b"} 
+            color={isSaved ? "#ef4444" : "#475569"} 
             style={{ transition: '0.2s' }}
           />
         </button>
       </div>
 
-      <div className="card-details">
-        <h3 className="card-title">{title}</h3>
-        <p className="card-price">{price?.toLocaleString()} EGP</p>
+      {/* 🌟 تفاصيل المنتج (ترتيب جديد للـ UX) 🌟 */}
+      <div className="ppc-info-wrapper">
         
-        <div className="card-meta">
-            <div style={{display:'flex', alignItems:'center', gap:'4px'}}>
-                <MapPin size={14} />
+        {/* السعر في الصدارة لأنه الأهم */}
+        <div className="ppc-price-row">
+          <span className="ppc-price-num">{price?.toLocaleString()}</span>
+          <span className="ppc-price-cur">EGP</span>
+        </div>
+        
+        {/* اسم المنتج */}
+        <h3 className="ppc-title">{title}</h3>
+        
+        {/* كبسولات المعلومات (المكان والوقت) */}
+        <div className="ppc-meta-footer">
+            <div className="ppc-meta-pill">
+                <MapPin size={12} color="#64748b" />
                 <span>{location}</span>
             </div>
-            <div style={{display:'flex', alignItems:'center', gap:'4px'}}>
-                <Clock size={14} />
+            <div className="ppc-meta-pill">
+                <Clock size={12} color="#64748b" />
                 <span>{timeAgo}</span>
             </div>
         </div>
       </div>
+      
     </Link>
   );
 };

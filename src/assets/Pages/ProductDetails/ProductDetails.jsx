@@ -4,17 +4,14 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { 
   MessageCircle, Heart, MapPin, ChevronRight, Star, 
-  ShieldCheck, Loader2, LayoutGrid, Clock, Tag,
-  X, AlertCircle, CheckCircle 
+  ShieldCheck, LayoutGrid, Clock, AlertTriangle,
+  X, AlertCircle, CheckCircle, Phone, ShieldAlert, Check
 } from 'lucide-react';
 
 import { useAuth } from '../../../context/AuthContext';
 import { useWishlist } from '../../../context/WishlistContext';
-
 import LoginModal from '../../components/shared/LoginModal/LoginModal'; 
 import ProductCard from '../../components/ProductCard/ProductCard'; 
-import { db } from '../../../firebase'; 
-// شيلنا بقية استدعاءات الفايربيس من هنا لأن صفحة الشات هي اللي هتعمل الشغل ده
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -61,7 +58,7 @@ const ProductDetails = () => {
 
         const category = currentProduct.attributes.category;
         const similarRes = await axios.get(
-          `${apiUrl}/api/products?filters[category][$eq]=${category}&filters[id][$ne]=${id}&populate[seller][populate]=*&populate[images]=*&pagination[limit]=4`, 
+          `${apiUrl}/api/products?filters[category][$eq]=${encodeURIComponent(category)}&filters[id][$ne]=${id}&populate[seller][populate]=*&populate[images]=*&pagination[limit]=4`, 
           { headers: { Authorization: `Bearer ${apiToken}` } }
         );
         setSimilarProducts(similarRes.data.data || []);
@@ -91,10 +88,7 @@ const ProductDetails = () => {
   }, [id, apiUrl, apiToken]);
 
   const handleAction = async (type) => {
-    if (!currentUser) {
-      setShowLoginModal(true);
-      return;
-    }
+    if (!currentUser) { setShowLoginModal(true); return; }
 
     if (type === 'whatsapp') {
       const seller = product.attributes.seller?.data?.attributes;
@@ -108,7 +102,6 @@ const ProductDetails = () => {
       return;
     }
 
-    // 🌟 التعديل السحري لتشغيل الشات بشكل متوافق مع صفحة الشات الجديدة 🌟
     if (type === 'chat') {
       const sellerData = product.attributes.seller?.data;
       const sellerAttr = sellerData?.attributes;
@@ -117,25 +110,16 @@ const ProductDetails = () => {
         setAlertModal({ show: true, type: 'error', title: 'Unavailable', message: 'Seller chat is not available right now.' });
         return;
       }
-
-      // منع المستخدم يكلم نفسه
       if (sellerAttr.firebaseUID === currentUser.uid) {
-        setAlertModal({ 
-          show: true, 
-          type: 'error', 
-          title: 'Action Denied', 
-          message: 'You cannot start a chat with yourself about your own product!' 
-        });
+        setAlertModal({ show: true, type: 'error', title: 'Action Denied', message: 'You cannot start a chat with yourself about your own product!' });
         return;
       }
-
-      // التوجيه لصفحة الشات مع إرسال بيانات البائع المستهدف
       navigate('/chat', { 
         state: { 
           targetUser: { 
             uid: sellerAttr.firebaseUID, 
             name: sellerAttr.fullName || "Seller", 
-            avatar: getSafeImageUrl(sellerAttr.avatar, "https://via.placeholder.com/150"),
+            avatar: getSafeImageUrl(sellerAttr.avatar, "https://i.top4top.io/p_3707p8j3x1.png"),
             strapiId: sellerData.id 
           } 
         } 
@@ -144,23 +128,82 @@ const ProductDetails = () => {
   };
 
   const handleSaveProduct = () => {
-    if (!currentUser) {
-      setShowLoginModal(true);
-      return;
-    }
+    if (!currentUser) { setShowLoginModal(true); return; }
     toggleSave(numericId);
   };
 
-  if (loading) return <div className="pd-loader"><Loader2 className="animate-spin" size={50} color="#00B4D8"/></div>;
+  // 🌟 الـ Skeleton Loader الاحترافي (بديل الـ Spinner) 🌟
+  if (loading) return (
+    <div className="pd-modern-wrapper">
+      <div className="pd-modern-container">
+        <div className="pd-breadcrumb skel-breadcrumb skeleton"></div>
+        <div className="pd-hero-grid">
+          
+          <div className="pd-col-gallery">
+            <div className="pd-main-image-box skeleton"></div>
+            <div className="pd-thumbnails-row">
+              <div className="pd-thumbnail skeleton"></div>
+              <div className="pd-thumbnail skeleton"></div>
+              <div className="pd-thumbnail skeleton"></div>
+            </div>
+          </div>
+          
+          <div className="pd-col-info">
+            <div className="skel-meta skeleton"></div>
+            <div className="skel-title skeleton"></div>
+            <div className="skel-title skel-title-short skeleton"></div>
+            <div className="skel-price skeleton"></div>
+            <hr className="pd-divider" />
+            <div className="pd-specs-grid">
+              <div className="pd-spec-item skeleton" style={{height: '70px', border: 'none'}}></div>
+              <div className="pd-spec-item skeleton" style={{height: '70px', border: 'none'}}></div>
+              <div className="pd-spec-item skeleton" style={{height: '70px', border: 'none'}}></div>
+              <div className="pd-spec-item skeleton" style={{height: '70px', border: 'none'}}></div>
+            </div>
+            <hr className="pd-divider" />
+            <div className="skel-desc skeleton"></div>
+            <div className="skel-desc skeleton" style={{width: '80%'}}></div>
+            <div className="skel-desc skeleton" style={{width: '90%'}}></div>
+          </div>
+          
+          <div className="pd-col-sidebar">
+            <div className="pd-sidebar-card">
+              <div className="skel-subtitle skeleton"></div>
+              <div className="skel-seller-row">
+                <div className="skel-avatar skeleton"></div>
+                <div style={{flex: 1}}>
+                  <div className="skel-line skeleton"></div>
+                  <div className="skel-line skeleton" style={{width: '60%'}}></div>
+                </div>
+              </div>
+              <div className="pd-sidebar-actions">
+                <div className="skel-btn skeleton"></div>
+                <div className="skel-btn skeleton"></div>
+                <div className="skel-btn skeleton"></div>
+              </div>
+            </div>
+            <div className="pd-sidebar-card">
+              <div className="skel-subtitle skeleton"></div>
+              <div className="skel-line skeleton"></div>
+              <div className="skel-line skeleton"></div>
+              <div className="skel-line skeleton"></div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  );
+
   if (!product) return <div className="error-screen">Product not found.</div>;
 
   const attr = product.attributes;
   const sellerData = attr.seller?.data;
   const sellerAttr = sellerData?.attributes; 
-  const sellerAvatarImage = sellerAttr ? getSafeImageUrl(sellerAttr.avatar, "https://via.placeholder.com/150") : "https://via.placeholder.com/150";
+  const sellerAvatarImage = sellerAttr ? getSafeImageUrl(sellerAttr.avatar, "https://i.top4top.io/p_3707p8j3x1.png") : "https://i.top4top.io/p_3707p8j3x1.png";
 
   return (
-    <div className="pd-wrapper">
+    <div className="pd-modern-wrapper">
       {showLoginModal && <LoginModal onClose={() => setShowLoginModal(false)} />}
 
       {alertModal.show && (
@@ -177,116 +220,174 @@ const ProductDetails = () => {
         </div>
       )}
 
-      <div className="pd-container">
-        <nav className="pd-nav">
+      <div className="pd-modern-container">
+        
+        {/* 🌟 Breadcrumb مع رابط التصنيف 🌟 */}
+        <nav className="pd-breadcrumb">
           <Link to="/">Home</Link> <ChevronRight size={14}/>
-          <span>{attr.category}</span> <ChevronRight size={14}/>
+          <Link to="/market">Market</Link> <ChevronRight size={14}/>
+          <Link to={`/category/${encodeURIComponent(attr.category)}`}>{attr.category}</Link> <ChevronRight size={14}/>
           <span className="active">{attr.title}</span>
         </nav>
 
-        <div className="pd-main-grid">
-          {/* Gallery */}
-          <div className="pd-gallery-section">
-            <div className="pd-image-viewport">
-              <img src={mainImage} alt={attr.title} className="pd-main-display" />
-              <div className="pd-condition-badge">{attr.condition}</div>
+        {/* 🌟 3-Column Premium Layout 🌟 */}
+        <div className="pd-hero-grid">
+          
+          {/* COLUMN 1: Image Gallery */}
+          <div className="pd-col-gallery">
+            <div className="pd-main-image-box">
+              <div className="pd-badges-overlay">
+                <span className="pd-badge condition-badge">{attr.condition}</span>
+                {attr.isSold && <span className="pd-badge sold-badge">Sold Out</span>}
+              </div>
+              <img src={mainImage} alt={attr.title} />
             </div>
-            <div className="pd-thumbs-strip">
-              {attr.images?.data?.map((img, i) => {
-                const imgUrl = getSafeImageUrl({ data: img });
-                return (
-                  <div key={i} className={`pd-thumb-box ${mainImage === imgUrl ? 'active' : ''}`} onClick={() => setMainImage(imgUrl)}>
-                    <img src={imgUrl} alt="" />
-                  </div>
-                );
-              })}
-            </div>
+            
+            {attr.images?.data?.length > 1 && (
+              <div className="pd-thumbnails-row">
+                {attr.images.data.map((img, i) => {
+                  const imgUrl = getSafeImageUrl({ data: img });
+                  return (
+                    <div 
+                      key={i} 
+                      className={`pd-thumbnail ${mainImage === imgUrl ? 'active' : ''}`} 
+                      onClick={() => setMainImage(imgUrl)}
+                    >
+                      <img src={imgUrl} alt="thumbnail" />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
-          {/* Details */}
-          <div className="pd-content-section">
-            <div className="pd-glass-card header-info">
-              <h1 className="pd-name-heading">{attr.title}</h1>
-              <div className="pd-pricing-row">
-                <span className="pd-price-text">{attr.price?.toLocaleString()} EGP</span>
-                <span className="pd-cat-chip"><LayoutGrid size={16}/> {attr.category}</span>
-              </div>
-              <div className="pd-stats-meta">
-                <span><MapPin size={16}/> {sellerAttr?.governorate || "Egypt"}</span> 
-                <span><Clock size={16}/> {new Date(attr.createdAt).toLocaleDateString()}</span>
-              </div>
+          {/* COLUMN 2: Product Details & Specs */}
+          <div className="pd-col-info">
+            <div className="pd-meta-top">
+              <span className="pd-meta-item"><Clock size={15}/> {new Date(attr.createdAt).toLocaleDateString()}</span>
+              {/* 🌟 لينك التصنيف تحت العنوان 🌟 */}
+              <Link to={`/category/${encodeURIComponent(attr.category)}`} className="pd-meta-item category-link">
+                <LayoutGrid size={15}/> {attr.category}
+              </Link>
+            </div>
+            
+            <h1 className="pd-product-title">{attr.title}</h1>
+            
+            <div className="pd-price-wrap">
+              <span className="pd-price-value">{attr.price?.toLocaleString()}</span>
+              <span className="pd-price-currency">EGP</span>
             </div>
 
-            <div className="pd-button-actions">
-              <button className="pd-btn-msg-main" onClick={() => handleAction('chat')}><MessageCircle size={22}/> Chat</button>
-              <button className="pd-btn-wa-main" onClick={() => handleAction('whatsapp')}>WhatsApp</button>
-              
-              <button 
-                className="pd-btn-fav-round" 
-                onClick={handleSaveProduct}
-                style={{
-                  background: isSaved ? '#fef2f2' : 'white',
-                  borderColor: isSaved ? '#fecaca' : '#e2e8f0'
-                }}
-              >
-                <Heart 
-                  size={22} 
-                  fill={isSaved ? "#ef4444" : "transparent"} 
-                  color={isSaved ? "#ef4444" : "#64748b"} 
-                  style={{ transition: '0.2s' }}
-                />
-              </button>
-            </div>
+            <hr className="pd-divider" />
 
-            {/* Seller */}
-            <div className="pd-glass-card">
-              <h3 className="pd-sub-heading">Seller Information</h3>
-              {sellerAttr ? (
-                <div className="pd-seller-layout">
-                  <img src={sellerAvatarImage} alt={sellerAttr.fullName} className="pd-seller-img" />
-                  <div className="pd-s-details">
-                    <p className="pd-s-name-bold">
-                        {sellerAttr.fullName} 
-                        {sellerAttr.isVerified && <ShieldCheck size={18} color="#00B4D8"/>}
-                    </p>
-                    <p className="pd-s-rating-line">
-                        <Star size={14} fill="#FFB800" color="#FFB800"/> 
-                        {sellerStats.rating} ({sellerStats.count} Reviews)
-                    </p>
-                  </div>
-                  <button className="pd-s-visit-btn" onClick={() => navigate(`/seller/${sellerData.id}`)}>Profile</button>
-                </div>
-              ) : (
-                <p>Seller information unavailable.</p>
-              )}
-            </div>
-
-            {/* Specs */}
-            <div className="pd-glass-card">
-              <h3 className="pd-sub-heading">Extra Features</h3>
-              <div className="pd-specs-container">
+            {/* Specifications Grid */}
+            <div className="pd-specifications">
+              <h3 className="pd-section-title">Specifications</h3>
+              <div className="pd-specs-grid">
                 {attr.specifications && Array.isArray(attr.specifications) && attr.specifications.length > 0 ? (
                   attr.specifications.map((s, i) => (
-                    <div key={i} className="pd-spec-tag">
-                      <span className="pd-spec-key">{s.key}:</span> <span className="pd-spec-val">{s.value}</span>
+                    <div key={i} className="pd-spec-item">
+                      <span className="pd-spec-label">{s.key}</span>
+                      <span className="pd-spec-value">{s.value}</span>
                     </div>
                   ))
-                ) : <p className="pd-no-data-txt">No specific features listed for this item.</p>}
+                ) : <p className="pd-no-data">No specific highlights listed.</p>}
               </div>
             </div>
+
+            <hr className="pd-divider" />
+
+            {/* Description */}
+            <div className="pd-description-box">
+              <h3 className="pd-section-title">Description</h3>
+              <p className="pd-description-text">{attr.description}</p>
+            </div>
           </div>
+
+          {/* COLUMN 3: Seller Actions & Safety Tips (Sticky) */}
+          <div className="pd-col-sidebar">
+            <div className="pd-sticky-sidebar">
+              
+              {/* 👤 Premium Seller Card */}
+              <div className="pd-sidebar-card seller-card-premium">
+                <h3 className="sidebar-title">Sold By</h3>
+                
+                {sellerAttr ? (
+                  <div className="seller-profile-link" onClick={() => navigate(`/seller/${sellerData.id}`)}>
+                    <div className="seller-avatar-ring">
+                      <img src={sellerAvatarImage} alt={sellerAttr.fullName} />
+                      {sellerAttr.isVerified && <div className="seller-verified-icon"><ShieldCheck size={14} color="#fff" fill="#26bad4"/></div>}
+                    </div>
+                    
+                    <div className="seller-info-compact">
+                      <h4 className="seller-name-compact">{sellerAttr.fullName}</h4>
+                      <div className="seller-rating-compact">
+                        <Star size={14} fill="#FFB800" color="#FFB800"/> 
+                        <span>{sellerStats.rating} <small>({sellerStats.count} Reviews)</small></span>
+                      </div>
+                      <div className="seller-location-compact"><MapPin size={12}/> {sellerAttr.governorate || "Egypt"}</div>
+                    </div>
+                    <ChevronRight size={18} color="#94a3b8" />
+                  </div>
+                ) : (
+                  <p className="pd-no-data">Seller info unavailable.</p>
+                )}
+
+                <div className="pd-sidebar-actions">
+                  <button className="pd-btn pd-btn-chat" onClick={() => handleAction('chat')}>
+                    <MessageCircle size={20} /> <span>Chat with Seller</span>
+                  </button>
+                  <button className="pd-btn pd-btn-whatsapp" onClick={() => handleAction('whatsapp')}>
+                    <Phone size={20} /> <span>WhatsApp</span>
+                  </button>
+                  <button className={`pd-btn pd-btn-save ${isSaved ? 'saved' : ''}`} onClick={handleSaveProduct}>
+                    <Heart size={20} fill={isSaved ? "#ef4444" : "transparent"} color={isSaved ? "#ef4444" : "#334155"} /> 
+                    <span>{isSaved ? "Saved" : "Save to Wishlist"}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* 🛡️ Safety Tips Card */}
+              <div className="pd-sidebar-card safety-card">
+                <div className="safety-header">
+                  <ShieldAlert size={20} color="#f59e0b" />
+                  <h3>Safety Tips</h3>
+                </div>
+                <ul className="safety-list">
+                  <li><Check size={14} color="#10b981"/> Meet in a safe, public place.</li>
+                  <li><Check size={14} color="#10b981"/> Inspect the item before paying.</li>
+                  <li><Check size={14} color="#10b981"/> Never pay in advance.</li>
+                  <li><Check size={14} color="#10b981"/> Beware of unrealistic offers.</li>
+                </ul>
+                <Link to="/safety" className="safety-read-more">Read full safety guidelines</Link>
+              </div>
+
+            </div>
+          </div>
+
         </div>
 
-        <div className="pd-glass-card pd-desc-container">
-            <h3 className="pd-sub-heading">Description</h3>
-            <p className="pd-desc-body" style={{whiteSpace: 'pre-wrap', lineHeight: '1.6', color: '#475569'}}>{attr.description}</p>
+        {/* 🌟 Action Dock (Mobile Only) 🌟 */}
+        <div className="pd-mobile-action-dock">
+          <button className="pd-btn pd-btn-chat" onClick={() => handleAction('chat')}>
+            <MessageCircle size={20} /> <span className="btn-text">Chat</span>
+          </button>
+          <button className="pd-btn pd-btn-whatsapp" onClick={() => handleAction('whatsapp')}>
+            <Phone size={20} /> <span className="btn-text">WhatsApp</span>
+          </button>
+          <button className={`pd-btn-save-mobile ${isSaved ? 'saved' : ''}`} onClick={handleSaveProduct}>
+            <Heart size={24} fill={isSaved ? "#ef4444" : "transparent"} color={isSaved ? "#ef4444" : "#64748b"} />
+          </button>
         </div>
 
-        {/* Related Items */}
+        {/* 🔗 Related Items */}
         {similarProducts.length > 0 && (
-          <div className="pd-related-block">
-            <h2 className="pd-related-h2">Similar Items</h2>
-            <div className="pd-related-grid-system">
+          <div className="pd-related-section">
+            <div className="pd-related-header">
+              <h2>You may also like</h2>
+              <Link to="/market" className="pd-view-all-link">View Market <ChevronRight size={16}/></Link>
+            </div>
+            <div className="pd-related-grid">
               {similarProducts.map((item) => (
                 <ProductCard 
                   key={item.id}

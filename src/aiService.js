@@ -4,11 +4,14 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 const genAI = new GoogleGenerativeAI(apiKey);
 
+// ==========================================
+// 1. دالة التوليد التلقائي لتفاصيل المنتج (Smart Auto-fill)
+// ==========================================
 export const generateProductDetails = async (rawText) => {
   try {
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
-    // 🌟 البرومبت الجديد المزدوج اللغة (Bilingual Prompt) 🌟
+    // 🌟 البرومبت المزدوج اللغة (Bilingual Prompt) 🌟
     const prompt = `
     You are an expert e-commerce copywriter.
     Analyze the language of this raw user input: "${rawText}"
@@ -42,6 +45,73 @@ export const generateProductDetails = async (rawText) => {
 
   } catch (error) {
     console.error("❌ AI Generation Error:", error);
+    throw error;
+  }
+};
+
+// ==========================================
+// 🌟 2. دالة الشات الذكي (دعم الصور + الذاكرة + الرد المختصر) 🌟
+// ==========================================
+
+// دالة مساعدة لتحويل ملف الصورة للصيغة اللي جيميناي بيفهمها
+const fileToGenerativePart = async (file) => {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      resolve({
+        inlineData: {
+          data: reader.result.split(',')[1],
+          mimeType: file.type
+        }
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+};
+
+export const askSmartAssistant = async (chatHistory) => {
+  try {
+    const model = genAI.getGenerativeModel({ 
+      model: "gemini-2.5-flash",
+      // 🌟 الأوامر الصارمة عشان البوت يبطل رغي ويدي الحل فوراً 🌟
+      systemInstruction: `أنت خبير صيانة تقني ومساعد ذكي في منصة WinWin. 
+      تعليمات صارمة جداً:
+      1. أعطِ الحل فوراً وبشكل مباشر ومختصر جداً في نقاط (Bullet points).
+      2. ممنوع منعاً باتاً طرح أسئلة على المستخدم أو طلب تفاصيل إضافية إلا لو كانت الصورة أو المشكلة مبهمة تماماً.
+      3. إذا رفع المستخدم صورة لمنتج معطل، أعطه تشخيصاً سريعاً وخطوات إصلاح عملية فورية أو تكلفة تقريبية إن أمكن.
+      4. لا تستخدم مقدمات طويلة مثل "يسعدني مساعدتك"، ادخل في الحل مباشرة ووفر وقت العميل.`
+    });
+
+    // بنحول رسايل الموقع للشكل اللي جيميناي بيفهمه (مصفوفة الـ History)
+    const formattedContents = [];
+
+    for (const msg of chatHistory) {
+      const parts = [];
+
+      // إضافة النص
+      if (msg.text) {
+        parts.push({ text: msg.text });
+      }
+
+      // إضافة الصورة لو اليوزر كان رافع صورة في الرسالة دي
+      if (msg.rawFile) {
+        const imagePart = await fileToGenerativePart(msg.rawFile);
+        parts.push(imagePart);
+      }
+
+      // تحديد مين اللي بيتكلم (اليوزر ولا البوت)
+      formattedContents.push({
+        role: msg.sender === 'user' ? 'user' : 'model',
+        parts: parts
+      });
+    }
+
+    // إرسال المحادثة بالكامل للموديل
+    const result = await model.generateContent({ contents: formattedContents });
+    return result.response.text();
+
+  } catch (error) {
+    console.error("❌ AI Assistant Error:", error);
     throw error;
   }
 };

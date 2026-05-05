@@ -4,12 +4,13 @@ import axios from 'axios';
 import { 
   Search, SlidersHorizontal, FilterX, Loader2, 
   ChevronDown, PackageX, ChevronRight, LayoutGrid,
-  ChevronLeft
+  X, Tag
 } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 
 import ProductCard from '../../components/ProductCard/ProductCard';
-import { categories } from '../../../Data/categoriesData'; 
+import ProductSkeleton from '../../components/ProductCard/ProductSkeleton'; 
+import { categories } from '../../../data/categoriesData'; 
 
 const Market = () => {
   const apiUrl = import.meta.env.VITE_STRAPI_URL;
@@ -19,19 +20,23 @@ const Market = () => {
   const initialSearchQuery = searchParams.get('q') || '';
 
   const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true); // للتحميل الأول فقط (يعرض سكيلتون)
+  const [fetchingMore, setFetchingMore] = useState(false); // لتحميل "عرض المزيد"
 
-  // 🌟 States الترقيم (Pagination) 🌟
+  // 🌟 States الترقيم الجديدة (Load More) 🌟
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const pageSize = 12;
 
-  // الفلاتر
+  // Filters
   const [searchTerm, setSearchTerm] = useState(initialSearchQuery);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [priceRange, setPriceRange] = useState({ min: 0, max: 200000 });
   const [selectedCondition, setSelectedCondition] = useState('All');
   const [sortBy, setSortBy] = useState('createdAt:desc');
+  
+  // Mobile Drawer State
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const conditionsList = ["New", "Like New", "Good", "Fair"];
 
@@ -45,17 +50,17 @@ const Market = () => {
 
   useEffect(() => {
     const queryParam = searchParams.get('q');
-    if (queryParam !== null) {
-      setSearchTerm(queryParam);
-    } else {
-      setSearchTerm('');
-    }
+    if (queryParam !== null) setSearchTerm(queryParam);
+    else setSearchTerm('');
   }, [searchParams]);
 
-  // Strapi Query Engine
+  // 🌟 Strapi Query Engine 🌟
   useEffect(() => {
     const delayDebounceFn = setTimeout(async () => {
-      setLoading(true);
+      // لو دي الصفحة الأولى بنعرض السكيلتون، لو بندوس "عرض المزيد" بنعرض زرار بيلف
+      if (currentPage === 1) setLoading(true);
+      else setFetchingMore(true);
+
       try {
         let queryParts = [
           `populate[seller][populate]=*`,
@@ -65,9 +70,10 @@ const Market = () => {
           `pagination[pageSize]=${pageSize}`
         ];
 
-        if (searchTerm) queryParts.push(`filters[title][$containsi]=${searchTerm}`);
-        if (selectedCategory !== 'All') queryParts.push(`filters[category][$eq]=${selectedCategory}`);
-        if (selectedCondition !== 'All') queryParts.push(`filters[condition][$eq]=${selectedCondition}`);
+        if (searchTerm) queryParts.push(`filters[title][$containsi]=${encodeURIComponent(searchTerm)}`);
+        if (selectedCategory !== 'All') queryParts.push(`filters[category][$eq]=${encodeURIComponent(selectedCategory)}`);
+        if (selectedCondition !== 'All') queryParts.push(`filters[condition][$eq]=${encodeURIComponent(selectedCondition)}`);
+        
         queryParts.push(`filters[price][$gte]=${priceRange.min}`);
         queryParts.push(`filters[price][$lte]=${priceRange.max}`);
 
@@ -77,18 +83,38 @@ const Market = () => {
           headers: { Authorization: `Bearer ${apiToken}` }
         });
         
-        setProducts(res.data.data || []);
-        setTotalPages(res.data.meta.pagination.pageCount); // استقبال عدد الصفحات من Strapi
+        const newData = res.data.data || [];
+        
+        // 🌟 الدمج بذكاء عشان المنتجات متتكررش 🌟
+        if (currentPage === 1) {
+          setProducts(newData);
+        } else {
+          setProducts(prev => {
+            const existingIds = new Set(prev.map(p => p.id));
+            const filteredNew = newData.filter(p => !existingIds.has(p.id));
+            return [...prev, ...filteredNew];
+          });
+        }
+        
+        setTotalPages(res.data.meta.pagination.pageCount); 
 
       } catch (error) {
         console.error("❌ Error fetching market data:", error);
       } finally {
         setLoading(false);
+        setFetchingMore(false);
       }
-    }, 500);
+    }, 400);
 
     return () => clearTimeout(delayDebounceFn);
   }, [searchTerm, selectedCategory, priceRange, selectedCondition, sortBy, currentPage, apiUrl, apiToken]);
+
+  // دالة موحدة لتغيير الفلاتر (بترجعنا للصفحة الأولى وتمسح القديم)
+  const handleFilterChange = (setter, value) => {
+    setter(value);
+    setCurrentPage(1); 
+    window.scrollTo({ top: 0, behavior: 'smooth' }); 
+  };
 
   const clearFilters = () => {
     setSearchTerm('');
@@ -97,7 +123,14 @@ const Market = () => {
     setSelectedCondition('All');
     setSortBy('createdAt:desc');
     setCurrentPage(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     window.history.replaceState(null, '', '/market');
+  };
+
+  const handleQuickPrice = (min, max) => {
+    setPriceRange({ min, max });
+    setCurrentPage(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -106,21 +139,28 @@ const Market = () => {
         
         <div className="market-top-bar">
           <nav className="market-nav">
-            <a href="/">Home</a> <ChevronRight size={14}/>
+            <Link to="/">Home</Link> <ChevronRight size={14}/>
             <span className="active">Marketplace</span>
           </nav>
           
           <div className="market-title-area">
             <h1>Explore Market</h1>
-            <div className="market-sort-box">
-              <span className="sort-label">Sort by:</span>
-              <div className="sort-select-wrapper">
-                <select value={sortBy} onChange={(e) => { setSortBy(e.target.value); setCurrentPage(1); }}>
-                  <option value="createdAt:desc">Newest Arrivals</option>
-                  <option value="price:asc">Price: Low to High</option>
-                  <option value="price:desc">Price: High to Low</option>
-                </select>
-                <ChevronDown size={16} className="sort-icon"/>
+            
+            <div className="market-actions-row">
+              <button className="mobile-filter-btn" onClick={() => setIsFilterOpen(true)}>
+                <SlidersHorizontal size={18} /> Filters
+              </button>
+
+              <div className="market-sort-box">
+                <span className="sort-label">Sort by:</span>
+                <div className="sort-select-wrapper">
+                  <select value={sortBy} onChange={(e) => handleFilterChange(setSortBy, e.target.value)}>
+                    <option value="createdAt:desc">Newest Arrivals</option>
+                    <option value="price:asc">Price: Low to High</option>
+                    <option value="price:desc">Price: High to Low</option>
+                  </select>
+                  <ChevronDown size={16} className="sort-icon"/>
+                </div>
               </div>
             </div>
           </div>
@@ -128,12 +168,19 @@ const Market = () => {
 
         <div className="market-main-layout">
           
-          <aside className="market-sidebar">
+          <div className={`market-overlay ${isFilterOpen ? 'active' : ''}`} onClick={() => setIsFilterOpen(false)}></div>
+
+          <aside className={`market-sidebar ${isFilterOpen ? 'open' : ''}`}>
             <div className="sidebar-header">
               <h3><SlidersHorizontal size={20}/> Filters</h3>
-              <button className="clear-filters-btn" onClick={clearFilters}>
-                <FilterX size={16}/> Clear
-              </button>
+              <div style={{display:'flex', gap:'10px'}}>
+                <button className="clear-filters-btn" onClick={clearFilters}>
+                  <FilterX size={16}/> Clear
+                </button>
+                <button className="close-sidebar-mobile" onClick={() => setIsFilterOpen(false)}>
+                  <X size={20}/>
+                </button>
+              </div>
             </div>
 
             <div className="filter-group">
@@ -144,7 +191,7 @@ const Market = () => {
                   type="text" 
                   placeholder="What are you looking for?" 
                   value={searchTerm}
-                  onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
+                  onChange={(e) => handleFilterChange(setSearchTerm, e.target.value)}
                 />
               </div>
             </div>
@@ -154,9 +201,9 @@ const Market = () => {
               <div className="category-list">
                 <div 
                   className={`cat-item ${selectedCategory === 'All' ? 'active' : ''}`}
-                  onClick={() => { setSelectedCategory('All'); setCurrentPage(1); }}
+                  onClick={() => { handleFilterChange(setSelectedCategory, 'All'); setIsFilterOpen(false); }}
                 >
-                  <LayoutGrid size={18}/> <span>All Categories</span>
+                  <div className="cat-icon-box"><LayoutGrid size={16}/></div> <span>All Categories</span>
                 </div>
                 {categories.map(cat => {
                   const Icon = cat.icon;
@@ -164,9 +211,11 @@ const Market = () => {
                     <div 
                       key={cat.id} 
                       className={`cat-item ${selectedCategory === cat.name ? 'active' : ''}`}
-                      onClick={() => { setSelectedCategory(cat.name); setCurrentPage(1); }}
+                      onClick={() => { handleFilterChange(setSelectedCategory, cat.name); setIsFilterOpen(false); }}
                     >
-                      <Icon size={18} color={selectedCategory === cat.name ? '#00B4D8' : '#64748b'}/> 
+                      <div className="cat-icon-box" style={{background: selectedCategory === cat.name ? cat.color : '#f1f5f9'}}>
+                        <Icon size={16} color={selectedCategory === cat.name ? '#fff' : '#64748b'}/> 
+                      </div>
                       <span>{cat.name}</span>
                     </div>
                   )
@@ -176,13 +225,18 @@ const Market = () => {
 
             <div className="filter-group">
               <label>Price Range (EGP)</label>
+              <div className="quick-price-pills">
+                <button onClick={() => handleQuickPrice(0, 1000)}>Under 1K</button>
+                <button onClick={() => handleQuickPrice(1000, 5000)}>1K - 5K</button>
+                <button onClick={() => handleQuickPrice(5000, 200000)}>Over 5K</button>
+              </div>
               <div className="price-inputs">
                 <div className="price-field">
                   <span>Min</span>
                   <input 
                     type="number" 
                     value={priceRange.min} 
-                    onChange={(e) => { setPriceRange({...priceRange, min: Number(e.target.value)}); setCurrentPage(1); }}
+                    onChange={(e) => handleFilterChange(setPriceRange, {...priceRange, min: Number(e.target.value)})}
                   />
                 </div>
                 <div className="price-divider">-</div>
@@ -191,7 +245,7 @@ const Market = () => {
                   <input 
                     type="number" 
                     value={priceRange.max} 
-                    onChange={(e) => { setPriceRange({...priceRange, max: Number(e.target.value)}); setCurrentPage(1); }}
+                    onChange={(e) => handleFilterChange(setPriceRange, {...priceRange, max: Number(e.target.value)})}
                   />
                 </div>
               </div>
@@ -199,46 +253,50 @@ const Market = () => {
 
             <div className="filter-group">
               <label>Condition</label>
-              <div className="condition-list">
-                <label className="radio-label">
-                  <input 
-                    type="radio" 
-                    name="condition" 
-                    checked={selectedCondition === 'All'}
-                    onChange={() => { setSelectedCondition('All'); setCurrentPage(1); }}
-                  />
-                  <span className="radio-custom"></span>
+              <div className="condition-pills">
+                <button 
+                  className={`cond-pill ${selectedCondition === 'All' ? 'active' : ''}`}
+                  onClick={() => handleFilterChange(setSelectedCondition, 'All')}
+                >
                   Any Condition
-                </label>
+                </button>
                 {conditionsList.map(cond => (
-                  <label key={cond} className="radio-label">
-                    <input 
-                      type="radio" 
-                      name="condition" 
-                      checked={selectedCondition === cond}
-                      onChange={() => { setSelectedCondition(cond); setCurrentPage(1); }}
-                    />
-                    <span className="radio-custom"></span>
+                  <button 
+                    key={cond} 
+                    className={`cond-pill ${selectedCondition === cond ? 'active' : ''}`}
+                    onClick={() => handleFilterChange(setSelectedCondition, cond)}
+                  >
                     {cond}
-                  </label>
+                  </button>
                 ))}
               </div>
             </div>
+            
+            <button className="show-results-mobile" onClick={() => setIsFilterOpen(false)}>
+              Show Results
+            </button>
           </aside>
 
+          {/* 🌟 Products Area 🌟 */}
           <div className="market-products-area">
+            
             {loading ? (
-              <div className="market-loader"><Loader2 className="animate-spin" size={60} color="#00B4D8"/></div>
+              // 🌟 SKELETON LOADER GRID (لأول مرة بس) 🌟
+              <div className="market-grid">
+                {Array(pageSize).fill(0).map((_, idx) => (
+                  <ProductSkeleton key={idx} />
+                ))}
+              </div>
             ) : products.length === 0 ? (
               <div className="market-empty-state">
-                <PackageX size={80} color="#cbd5e1" strokeWidth={1}/>
+                <PackageX size={80} color="#cbd5e1" strokeWidth={1.5}/>
                 <h2>No products found</h2>
-                <p>Try adjusting your filters or searching for something else.</p>
+                <p>Try adjusting your filters, searching for something else, or removing the condition filter.</p>
                 <button className="clear-btn-large" onClick={clearFilters}>Clear All Filters</button>
               </div>
             ) : (
               <>
-                <div className="market-grid" style={{ minHeight: '600px' }}>
+                <div className="market-grid">
                   {products.map(prod => (
                     <ProductCard 
                       key={prod.id}
@@ -256,33 +314,19 @@ const Market = () => {
                   ))}
                 </div>
 
-                {/* 🌟 شريط الترقيم الأسفل (Pagination) 🌟 */}
-                {totalPages > 1 && (
-                  <div className="pagination-container market-pagination">
+                {/* 🌟 زرار "عرض المزيد" الفخم 🌟 */}
+                {!loading && currentPage < totalPages && (
+                  <div className="load-more-container">
                     <button 
-                      className="pagination-btn" 
-                      disabled={currentPage === 1}
-                      onClick={() => setCurrentPage(prev => prev - 1)}
-                    >
-                      <ChevronLeft size={20}/>
-                    </button>
-
-                    {[...Array(totalPages)].map((_, i) => (
-                      <button 
-                        key={i} 
-                        className={`pagination-number ${currentPage === i + 1 ? 'active' : ''}`}
-                        onClick={() => setCurrentPage(i + 1)}
-                      >
-                        {i + 1}
-                      </button>
-                    ))}
-
-                    <button 
-                      className="pagination-btn" 
-                      disabled={currentPage === totalPages}
+                      className="load-more-btn" 
                       onClick={() => setCurrentPage(prev => prev + 1)}
+                      disabled={fetchingMore}
                     >
-                      <ChevronRight size={20}/>
+                      {fetchingMore ? (
+                        <><Loader2 className="animate-spin" size={20} /> Loading...</>
+                      ) : (
+                        "Show More Products"
+                      )}
                     </button>
                   </div>
                 )}

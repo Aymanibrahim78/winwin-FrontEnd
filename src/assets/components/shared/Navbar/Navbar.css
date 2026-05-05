@@ -1,6 +1,6 @@
 /* ================= المتغيرات والألوان ================= */
 :root {
-  --primary-color: #00B4D8; /* اللون السماوي */
+  --primary-color: #00B4D8; 
   --primary-dark: #0096B4;
   --bg-light: #f8f9fa;
   --border-color: #e5e7eb;
@@ -9,7 +9,7 @@
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
-/* ================= 1. DESKTOP HEADER (شاشات الكمبيوتر) ================= */
+/* ================= 1. DESKTOP HEADER ================= */
 .header-desktop {
   display: flex;
   justify-content: space-between;
@@ -31,16 +31,6 @@
   color: var(--text-main);
   font-weight: bold;
   font-size: 1.25rem;
-}
-
-.logo-icon-bg {
-  background: linear-gradient(to right, #3b82f6, #2dd4bf);
-  padding: 8px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
 }
 
 /* شريط البحث */
@@ -96,6 +86,12 @@
   color: var(--primary-color);
 }
 
+/* 🌟 لما تكون واقف على الصفحة (Active State) 🌟 */
+.icon-btn.active {
+  color: var(--primary-color);
+  background-color: #e0f2fe;
+}
+
 .badge {
   position: absolute;
   top: 2px;
@@ -125,9 +121,9 @@
   gap: 8px;
 }
 
-/* ================= 2. MOBILE TOP (شريط البحث فقط) ================= */
+/* ================= 2. MOBILE TOP (البحث + المجتمع) ================= */
 .header-mobile-top {
-  display: none; /* مخفي في الكمبيوتر */
+  display: none; 
   background-color: white;
   padding: 12px 16px;
   border-bottom: 1px solid var(--border-color);
@@ -135,18 +131,37 @@
   top: 0;
   z-index: 900;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-/* ================= 3. MOBILE BOTTOM NAV (شريط التطبيق) ================= */
+/* 🌟 زرار المجتمع في الموبايل 🌟 */
+.mobile-top-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #f3f4f6;
+  color: #64748b;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+.mobile-top-icon-btn.active {
+  background-color: #e0f2fe;
+  color: var(--primary-color);
+}
+
+/* ================= 3. MOBILE BOTTOM NAV ================= */
 .mobile-bottom-nav {
-  display: none; /* مخفي في الكمبيوتر */
+  display: none; 
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   background-color: white;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08); /* ظل ناعم */
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08); 
   height: 70px;
   padding: 0 10px;
   z-index: 1000;
@@ -154,7 +169,6 @@
   border-top-right-radius: 20px;
 }
 
-/* شبكة من 5 أعمدة لتوزيع الأزرار بالتساوي */
 .nav-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -183,18 +197,17 @@
 }
 
 .nav-item.active {
-  color: var(--primary-color); /* اللون الأزرق عند التفعيل */
+  color: var(--primary-color); 
 }
 
-/* === زرار البيع العائم (القلب النابض) === */
 .fab-wrapper {
   position: relative;
-  top: -25px; /* يرفع الزرار لفوق */
+  top: -25px; 
   width: 100%;
   height: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-start; /* عشان يفضل فوق */
+  align-items: flex-start; 
 }
 
 .fab-button {
@@ -206,8 +219,8 @@
   align-items: center;
   justify-content: center;
   color: white;
-  box-shadow: 0 8px 15px rgba(0, 180, 216, 0.4); /* ظل قوي */
-  border: 4px solid #fff; /* حدود بيضاء تفصله عن البار */
+  box-shadow: 0 8px 15px rgba(0, 180, 216, 0.4); 
+  border: 4px solid #fff; 
   transition: transform 0.2s;
 }
 
@@ -222,9 +235,7 @@
   .mobile-bottom-nav { display: block; }
 }
 
-
-
-/* زر الدخول في الديسك توب */
+/* Dropdown & Modals & Warnings */
 .btn-login-desktop {
   background: white;
   border: 1px solid #e5e7eb;
@@ -240,46 +251,15 @@
   border-color: #d1d5db;
 }
 
-/* صورة المستخدم (Avatar) */
-.nav-avatar {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid white;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.nav-avatar-placeholder {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background: #e5e7eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #6b7280;
-}
-
-/* في الموبايل */
-.nav-avatar-mobile {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-/* ============ 1. شريط التنبيه (Warning Bar) ============ */
 .profile-warning-bar {
   background-color: #fff3cd;
   border-bottom: 1px solid #ffeeba;
   padding: 10px;
   text-align: center;
-  position: sticky; /* يفضل يكون ثابت فوق */
+  position: sticky; 
   top: 0;
-  z-index: 1001; /* فوق الناف بار */
+  z-index: 1001; 
 }
-
 .warning-content {
   display: flex;
   align-items: center;
@@ -289,7 +269,6 @@
   font-size: 0.9rem;
   font-weight: 500;
 }
-
 .warning-link {
   color: #856404;
   font-weight: 700;
@@ -297,25 +276,10 @@
   cursor: pointer;
 }
 
-/* ============ 2. القائمة المنسدلة (Dropdown) ============ */
-.user-menu-wrapper {
-  position: relative;
-  cursor: pointer;
-}
-
-.user-menu-trigger {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.user-menu-trigger .arrow {
-  color: #64748b;
-  transition: transform 0.2s;
-}
-.user-menu-trigger .arrow.rotate {
-  transform: rotate(180deg);
-}
+.user-menu-wrapper { position: relative; cursor: pointer; }
+.user-menu-trigger { display: flex; align-items: center; gap: 5px; }
+.user-menu-trigger .arrow { color: #64748b; transition: transform 0.2s; }
+.user-menu-trigger .arrow.rotate { transform: rotate(180deg); }
 
 .dropdown-menu {
   position: absolute;
@@ -330,7 +294,6 @@
   z-index: 1000;
   animation: slideDown 0.2s ease-out;
 }
-
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -352,26 +315,11 @@
   text-align: left;
   font-weight: 500;
 }
+.dropdown-item:hover { background: #f1f5f9; color: #0ea5e9; }
+.dropdown-item.logout { color: #ef4444; }
+.dropdown-item.logout:hover { background: #fef2f2; }
+.dropdown-divider { height: 1px; background: #e2e8f0; margin: 6px 0; }
 
-.dropdown-item:hover {
-  background: #f1f5f9;
-  color: #0ea5e9;
-}
-
-.dropdown-item.logout {
-  color: #ef4444;
-}
-.dropdown-item.logout:hover {
-  background: #fef2f2;
-}
-
-.dropdown-divider {
-  height: 1px;
-  background: #e2e8f0;
-  margin: 6px 0;
-}
-
-/* ============ 3. تحديثات عامة ============ */
 .nav-avatar {
   width: 36px;
   height: 36px;
@@ -380,10 +328,130 @@
   border: 2px solid white;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
-
+.nav-avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+}
 .nav-avatar-mobile {
   width: 26px;
   height: 26px;
   border-radius: 50%;
   object-fit: cover;
+}
+
+
+/* =========================================
+   🌟 SEARCH SUGGESTIONS DROPDOWN 🌟
+   ========================================= */
+.search-suggestions-box {
+  position: absolute;
+  top: calc(100% + 8px); /* تحت مربع البحث بمسافة بسيطة */
+  left: 0;
+  width: 100%;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e2e8f0;
+  z-index: 1100;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sugg-loading {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--primary-color);
+}
+
+.sugg-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: 0.2s;
+  text-decoration: none;
+}
+
+.sugg-item:last-child {
+  border-bottom: none;
+}
+
+.sugg-item:hover {
+  background-color: #f8fafc;
+}
+
+.sugg-item img {
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  object-fit: cover;
+  background-color: #f1f5f9;
+  flex-shrink: 0;
+}
+
+.sugg-details {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sugg-title {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  color: #0f172a;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sugg-price {
+  font-size: 0.85rem;
+  color: var(--primary-color);
+  font-weight: 800;
+}
+
+.sugg-no-results {
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* 🌟 زرار المجتمع والإشعارات في الموبايل 🌟 */
+.mobile-top-icon-btn {
+  position: relative; /* 🌟 مهم جداً عشان العداد الأحمر ميطيرش بره 🌟 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #f3f4f6;
+  color: #64748b;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+.mobile-top-icon-btn.active {
+  background-color: #e0f2fe;
+  color: var(--primary-color);
 }

@@ -2,13 +2,10 @@ import './CategoryPage.css';
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
-import { Loader2, PackageX, ChevronRight, LayoutGrid } from 'lucide-react';
-
-// تأكد من مسار الكومبوننت بتاع المنتج عندك
+import { PackageX, ChevronRight, LayoutGrid } from 'lucide-react';
 import ProductCard from '../../components/ProductCard/ProductCard'; 
 
 const CategoryPage = () => {
-  // 1. استخراج اسم القسم من الرابط (مثلاً: gaming)
   const { categoryName } = useParams();
   
   const [products, setProducts] = useState([]);
@@ -17,7 +14,6 @@ const CategoryPage = () => {
   const apiUrl = import.meta.env.VITE_STRAPI_URL;
   const apiToken = import.meta.env.VITE_STRAPI_API_TOKEN;
 
-  // دالة الصور الذكية
   const getSafeImageUrl = (mediaField) => {
     if (!mediaField || !mediaField.data) return "https://via.placeholder.com/400x300";
     const dataItem = Array.isArray(mediaField.data) ? mediaField.data[0] : mediaField.data;
@@ -26,15 +22,15 @@ const CategoryPage = () => {
     return url.startsWith('http') ? url : `${apiUrl}${url}`;
   };
 
-  useEffect(() => {
+useEffect(() => {
     const fetchCategoryProducts = async () => {
       setLoading(true);
       try {
-        // 🚀 السر هنا: 
-        // 1. $eqi = بيبحث عن القسم سواء مكتوب حروف كابيتال أو سمول
-        // 2. sort=createdAt:desc = بيجيب أحدث المنتجات في الأول (زي ما طلبت بالظبط)
+        // 🚀 السر هنا: تشفير اسم القسم عشان علامة الـ & والمسافات متبوظش الرابط
+        const encodedCategory = encodeURIComponent(categoryName);
+        
         const res = await axios.get(
-          `${apiUrl}/api/products?filters[category][$eqi]=${categoryName}&sort=createdAt:desc&populate[images]=*&populate[seller][populate]=*`,
+          `${apiUrl}/api/products?filters[category][$eqi]=${encodedCategory}&sort=createdAt:desc&populate[images]=*&populate[seller][populate]=*`,
           { headers: { Authorization: `Bearer ${apiToken}` } }
         );
         setProducts(res.data.data || []);
@@ -46,27 +42,67 @@ const CategoryPage = () => {
     };
 
     fetchCategoryProducts();
-    // عشان لما تفتح الصفحة تلاقي نفسك فوق
     window.scrollTo(0, 0);
   }, [categoryName, apiUrl, apiToken]);
 
-  // تظبيط اسم القسم عشان يظهر أول حرف كابيتال في العنوان (Gaming بدل gaming)
-  const displayCategoryName = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
+  // تظبيط اسم القسم عشان يظهر أول حرف كابيتال في كل كلمة (Home & Furniture بدل home & furniture)
+  const displayCategoryName = categoryName
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+  // ==========================================
+  // 💀 Skeleton Loading UI
+  // ==========================================
+  if (loading) {
+    return (
+      <div className="cat-page-wrapper">
+        <div className="cat-page-container">
+          {/* Skeleton Breadcrumb */}
+          <div className="skeleton skeleton-breadcrumb"></div>
 
-  if (loading) return <div className="cat-page-loader"><Loader2 className="animate-spin" size={50} color="#00B4D8"/></div>;
+          {/* Skeleton Header */}
+          <div className="cat-page-header">
+            <div className="cat-title-row">
+              <div className="skeleton skeleton-icon-bg"></div>
+              <div>
+                <div className="skeleton skeleton-title"></div>
+                <div className="skeleton skeleton-subtitle"></div>
+              </div>
+            </div>
+            <div className="skeleton skeleton-badge"></div>
+          </div>
 
+          {/* Skeleton Grid (عرض 8 كروت وهمية) */}
+          <div className="cat-products-grid">
+            {[...Array(8)].map((_, index) => (
+              <div key={index} className="skeleton-card">
+                <div className="skeleton skeleton-img"></div>
+                <div className="skeleton-card-body">
+                  <div className="skeleton skeleton-text"></div>
+                  <div className="skeleton skeleton-text short"></div>
+                  <div className="skeleton skeleton-price"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ==========================================
+  // ✨ Main UI (بعد التحميل)
+  // ==========================================
   return (
     <div className="cat-page-wrapper">
       <div className="cat-page-container">
         
-        {/* شريط التنقل العلوي (Breadcrumbs) */}
         <nav className="cat-page-nav">
           <Link to="/">Home</Link> <ChevronRight size={14}/>
-          <span>Categories</span> <ChevronRight size={14}/>
+           <Link to="/Categories"><span>Categories</span></Link>   <ChevronRight size={14}/>
           <span className="active">{displayCategoryName}</span>
         </nav>
 
-        {/* عنوان القسم */}
         <div className="cat-page-header">
           <div className="cat-title-row">
             <div className="cat-icon-bg"><LayoutGrid size={28} color="#00B4D8" /></div>
@@ -80,7 +116,6 @@ const CategoryPage = () => {
           </div>
         </div>
 
-        {/* عرض المنتجات أو رسالة لو القسم فاضي */}
         {products.length > 0 ? (
           <div className="cat-products-grid">
             {products.map(prod => (

@@ -1,0 +1,130 @@
+/* =========================================
+   🌟 TOP 10 SELLERS (NETFLIX STYLE) 🌟
+   ========================================= */
+.top-exp-section { padding: 50px 20px; background-color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; overflow: hidden; border-top: 1px solid #e2e8f0; }
+.top-exp-container { max-width: 1200px; margin: 0 auto; }
+
+/* HEADER */
+.top-exp-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;}
+.texp-title-wrapper { display: flex; align-items: center; gap: 15px; }
+.texp-icon-box { width: 55px; height: 55px; background: linear-gradient(135deg, #26bad4, #1d91a6); border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(38, 186, 212, 0.25); }
+.texp-title-wrapper h2 { margin: 0; font-size: 1.8rem; color: #0f172a; font-weight: 900; letter-spacing: -0.5px;}
+.texp-title-wrapper p { margin: 4px 0 0; color: #64748b; font-weight: 600; font-size: 0.95rem; }
+.texp-swipe-hint { display: flex; align-items: center; gap: 5px; color: #26bad4; font-weight: 800; font-size: 0.9rem; background: white; padding: 8px 16px; border-radius: 50px; border: 1px solid #e0f9fc; box-shadow: 0 4px 10px rgba(0,0,0,0.03);}
+
+/* SLIDER */
+.top-exp-slider { 
+  display: flex; 
+  gap: 30px; /* مسافة بين العناصر */
+  overflow-x: auto; 
+  padding: 40px 0 60px; /* مساحة علوية وسفلية للأنيميشن */
+  scroll-snap-type: x mandatory; 
+  scrollbar-width: none; 
+}
+.top-exp-slider::-webkit-scrollbar { display: none; }
+
+/* 🌟 THE WRAPPER (Holds Number + Card) 🌟 */
+.texp-netflix-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 320px; /* عرض العنصر بالكامل */
+  scroll-snap-align: start;
+}
+
+/* 🌟 THE GIANT NUMBER (NETFLIX EFFECT) 🌟 */
+.texp-giant-number {
+  position: absolute;
+  left: -10px; /* خروجه للشمال */
+  bottom: -25px; /* نزوله لتحت الكارت */
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 1;
+  font-family: 'Arial Black', Impact, sans-serif;
+  color: white; /* لون الرقم من جوه */
+  -webkit-text-stroke: 4px #26bad4; /* الحواف الزرقاء المذهلة */
+  text-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+  z-index: 3;
+  pointer-events: none; /* عشان العميل يقدر يدوس على الكارت اللي تحته */
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.texp-netflix-wrapper:hover .texp-giant-number {
+  transform: translateY(-10px) scale(1.05); /* الرقم بيكبر وبيترفع لفوق */
+  color: #e0f9fc;
+}
+
+/* 🌟 THE CARD ITSELF 🌟 */
+.texp-netflix-card {
+  margin-left: 70px; /* بنزق الكارت يمين عشان الرقم يبان */
+  width: 100%;
+  background: white;
+  border-radius: 20px;
+  padding: 20px 20px 20px 50px; /* مساحة داخلية عشان الكلام ميخبطش في الرقم */
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  position: relative;
+  z-index: 1;
+  transition: 0.3s;
+}
+
+.texp-netflix-wrapper:hover .texp-netflix-card {
+  border-color: #26bad4;
+  box-shadow: 0 15px 40px rgba(38, 186, 212, 0.15);
+  transform: translateX(5px);
+}
+
+/* AVATAR INSIDE CARD */
+.texp-avatar-area {
+  width: 70px; height: 70px; border-radius: 50%; padding: 3px; 
+  background: linear-gradient(135deg, #e0f9fc, #26bad4); 
+  position: relative; flex-shrink: 0;
+}
+.texp-avatar-area img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid white; background: white;}
+.texp-verified-badge { position: absolute; bottom: -2px; right: -5px; background: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+/* INFO INSIDE CARD */
+.texp-card-info { display: flex; flex-direction: column; overflow: hidden; width: 100%;}
+.texp-name { margin: 0 0 8px; font-size: 1.1rem; font-weight: 900; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.texp-stats-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px;}
+.texp-stat { display: flex; align-items: center; gap: 5px; font-size: 0.9rem; font-weight: 800; color: #475569; }
+.texp-divider { width: 4px; height: 4px; background: #cbd5e1; border-radius: 50%; }
+.texp-badge-icon { font-size: 1.1rem; }
+
+.texp-view-link { color: #26bad4; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s;}
+.texp-netflix-wrapper:hover .texp-view-link { color: #1d91a6; letter-spacing: 2px;}
+
+/* =========================================
+   🦴 THE SKELETON (Movie Style) 🦴
+   ========================================= */
+@keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+.skeleton { background: #f1f5f9; background-image: linear-gradient(90deg, #f1f5f9 0px, #e2e8f0 40px, #f1f5f9 80px); background-size: 1000px 100%; animation: shimmer 2s infinite linear; border-radius: 8px;}
+
+.skel-number { color: transparent !important; -webkit-text-stroke: 4px #e2e8f0 !important; text-shadow: none !important;}
+.skeleton-card { border-color: #f1f5f9 !important; box-shadow: none !important; }
+
+.skel-avatar-box { width: 70px; height: 70px; border-radius: 50%; flex-shrink: 0; }
+.skel-info-box { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.skel-line-long { height: 16px; width: 80%; border-radius: 8px; }
+.skel-line-medium { height: 12px; width: 60%; border-radius: 6px; margin-top: 5px;}
+.skel-line-short { height: 14px; width: 40%; border-radius: 6px; }
+
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .top-exp-section { padding: 30px 15px; }
+  .texp-title-wrapper h2 { font-size: 1.5rem; }
+  .top-exp-slider { gap: 15px; padding: 20px 0 40px;}
+  
+  .texp-netflix-wrapper { min-width: 290px; }
+  .texp-giant-number { font-size: 120px; left: 0; bottom: -15px; -webkit-text-stroke: 3px #26bad4; }
+  
+  .texp-netflix-card { margin-left: 50px; padding: 15px 15px 15px 40px; }
+  .texp-avatar-area, .skel-avatar-box { width: 60px; height: 60px; }
+  .texp-name { font-size: 1rem; }
+}

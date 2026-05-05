@@ -1,140 +1,120 @@
-/* الحاوية الرئيسية للسكشن */
-.home-products-section {
-  padding: 40px 20px; /* مسافات داخلية عشان ميبقاش لازق في الحواف */
-  max-width: 1200px;
-  margin: 0 auto;
+/* =========================================
+   🌟 PREMIUM GRID - FRESH ARRIVALS 🌟
+   ========================================= */
+
+.home-products-section { 
+  padding: 80px 20px; 
+  background-color: #f8fafc; /* خلفية ناعمة تفصل بين السكاشن */
+  font-family: 'Plus Jakarta Sans', sans-serif; 
 }
 
-/* هيدر السكشن (العنوان واللينك) */
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #f3f4f6;
+.hp-grid-container { 
+  max-width: 1200px; 
+  margin: 0 auto; 
 }
 
-.section-title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #1f2937;
-  margin: 0;
-}
-
-.highlight {
-  color: #00B4D8; /* لون البراند */
-}
-
-.view-all-link {
-  font-size: 0.95rem;
-  color: #00B4D8;
-  text-decoration: none;
-  font-weight: 600;
-  transition: color 0.2s;
-}
-
-.view-all-link:hover {
-  color: #0077b6;
-  text-decoration: underline;
-}
-
-/* ================= الشبكة (The Magic Grid) ================= */
-.products-grid {
-  display: grid;
-  gap: 25px; /* المسافة بين الكروت */
-  
-  /* هنا الحل السحري:
-     بدل ما نسيبها عايمة، بنحدد عدد الأعمدة بدقة بناءً على الشاشة.
-     حتى لو فيه منتج واحد، هياخد مساحة عمود واحد بس ومش هيمط.
-  */
-  grid-template-columns: repeat(1, 1fr); /* الموبايل: عمود واحد */
-}
-
-/* التابلت والشاشات المتوسطة (عمودين) */
-@media (min-width: 640px) {
-  .products-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* الشاشات الكبيرة (3 أعمدة) */
-@media (min-width: 992px) {
-  .products-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* الشاشات الكبيرة جداً (4 أعمدة) */
-@media (min-width: 1200px) {
-  .products-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* رسالة لو مفيش منتجات */
-.no-products {
-  grid-column: 1 / -1; /* تاخد عرض الشبكة كلها */
+/* HEADER (Centered & Clean) */
+.hp-grid-header { 
   text-align: center;
-  padding: 40px;
-  color: #6b7280;
-  background: #f9fafb;
-  border-radius: 12px;
+  margin-bottom: 50px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.pagination-container {
+.hp-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e0f9fc;
+  color: #26bad4;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.hp-grid-title { 
+  margin: 0 0 10px; 
+  font-size: 2.2rem; 
+  color: #0f172a; 
+  font-weight: 900; 
+  letter-spacing: -0.5px;
+}
+
+.hp-grid-subtitle { 
+  margin: 0; 
+  color: #64748b; 
+  font-size: 1.1rem; 
+  font-weight: 500; 
+  max-width: 500px;
+}
+
+/* THE GRID */
+.hp-main-grid {
+  display: grid;
+  gap: 25px; /* مسافة مريحة بين الكروت */
+  grid-template-columns: repeat(4, 1fr); /* 4 كروت في الديسكتوب */
+}
+
+/* EMPTY STATE */
+.hp-empty-state { 
+  grid-column: 1 / -1;
+  width: 100%; 
+  padding: 60px 20px; 
+  text-align: center; 
+  color: #64748b; 
+  font-size: 1.1rem; 
+  font-weight: 600; 
+  background: white; 
+  border-radius: 20px; 
+  border: 1px dashed #cbd5e1;
+}
+
+/* BOTTOM ACTION (Premium Button instead of Pagination) */
+.hp-bottom-action {
+  margin-top: 50px;
+  text-align: center;
   display: flex;
   justify-content: center;
+}
+
+.hp-explore-btn {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 40px;
-  padding-bottom: 20px;
-}
-
-.pagination-btn {
-  background: white;
-  border: 1px solid #e2e8f0;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: 0.2s;
-  color: #64748b;
-}
-
-.pagination-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.pagination-btn:hover:not(:disabled) {
-  border-color: #00B4D8;
-  color: #00B4D8;
-  background: #f0f9ff;
-}
-
-.pagination-number {
-  background: white;
-  border: 1px solid #e2e8f0;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s;
-  color: #0f172a;
-}
-
-.pagination-number:hover {
-  border-color: #00B4D8;
-}
-
-.pagination-number.active {
-  background: #00B4D8;
+  background: linear-gradient(135deg, #26bad4, #1d91a6);
   color: white;
-  border-color: #00B4D8;
-  box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 25px rgba(38, 186, 212, 0.3);
+}
+
+.hp-explore-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(38, 186, 212, 0.4);
+  background: linear-gradient(135deg, #1d91a6, #167a8c);
+}
+
+/* MOBILE & TABLET RESPONSIVENESS */
+@media (max-width: 1024px) {
+  .hp-main-grid { grid-template-columns: repeat(3, 1fr); } /* 3 في الشاشات المتوسطة */
+}
+
+@media (max-width: 768px) {
+  .home-products-section { padding: 50px 15px; }
+  .hp-grid-title { font-size: 1.8rem; }
+  .hp-main-grid { grid-template-columns: repeat(2, 1fr); gap: 15px;} /* 2 في التابلت */
+}
+
+@media (max-width: 480px) {
+  .hp-main-grid { grid-template-columns: repeat(1, 1fr); } /* كارت واحد في الموبايل الصغير */
+  .hp-explore-btn { width: 100%; justify-content: center; } /* الزرار يملى الشاشة في الموبايل */
 }

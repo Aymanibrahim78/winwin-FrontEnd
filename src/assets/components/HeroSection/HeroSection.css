@@ -1,261 +1,389 @@
-/* ================= إعدادات السكشن ================= */
-.hero-section {
+/* =========================================
+   🌟 WORLD-CLASS HERO SECTION STYLES 🌟
+   ========================================= */
+
+.premium-hero-section {
   position: relative;
+  width: 100%;
+  min-height: 90vh; /* بياخد مساحة ممتازة من الشاشة */
+  background-color: #ffffff;
   overflow: hidden;
-  background-color: white;
-  padding: 80px 20px;
-  min-height: 100vh; /* ياخد معظم الشاشة */
   display: flex;
   align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 80px 0;
 }
 
-/* ================= الخلفية (Blobs) ================= */
-/* البقع اللونية الضبابية في الخلفية */
-.hero-blob {
+/* --- 1. Ambient Background Glows --- */
+.hero-ambient-glow {
   position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glow-1 {
+  width: 600px;
+  height: 600px;
+  background: #26bad4;
+  top: -200px;
+  right: -100px;
+  animation: pulse-glow 8s infinite alternate;
+}
+
+.glow-2 {
   width: 500px;
   height: 500px;
-  border-radius: 50%;
-  filter: blur(80px); /* ضبابية عالية */
-  opacity: 0.4;
-  z-index: 0;
+  background: #3b82f6; /* أزرق داعم للتركواز */
+  bottom: -150px;
+  left: -150px;
+  opacity: 0.1;
 }
 
-.blob-teal {
-  background-color: #ccfbf1; /* لون تركواز فاتح */
-  top: -100px;
-  left: -100px;
-}
-
-.blob-blue {
-  background-color: #dbeafe; /* لون أزرق فاتح */
-  bottom: -100px;
-  right: -100px;
-}
-
-/* ================= المحتوى (Container) ================= */
-.hero-container {
-  max-width: 1200px;
+/* --- 2. Main Layout Container --- */
+.hero-main-container {
+  max-width: 1250px;
   margin: 0 auto;
+  padding: 0 20px;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 50px;
-  position: relative;
-  z-index: 10; /* عشان الكلام يبقى فوق الخلفية */
-  width: 100%;
-}
-
-/* في الشاشات الكبيرة نقسمها نصين */
-@media (min-width: 992px) {
-  .hero-container {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-}
-
-/* ================= الجزء النصي (Left Side) ================= */
-.hero-content {
-  text-align: center;
-}
-
-@media (min-width: 992px) {
-  .hero-content {
-    text-align: left;
-  }
-}
-
-/* البادج الصغير فوق العنوان */
-.hero-badge {
-  display: inline-flex;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
   align-items: center;
-  gap: 8px;
-  background-color: #f0fdfa;
-  color: #0d9488;
-  padding: 8px 16px;
-  border-radius: 50px;
-  font-size: 0.9rem;
-  font-weight: bold;
-  margin-bottom: 24px;
-  border: 1px solid #ccfbf1;
+  position: relative;
+  z-index: 10;
 }
 
-/* العنوان الرئيسي */
-.hero-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #111827;
-  margin-bottom: 20px;
-}
-
-@media (min-width: 768px) {
-  .hero-title {
-    font-size: 3.5rem;
-  }
-}
-
-/* التدرج اللوني للنص (Gradient Text) */
-.highlight-text {
-  display: block; /* ينزل سطر جديد */
-  background: linear-gradient(to right, #2563eb, #2dd4bf); /* من أزرق لتركواز */
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent; /* النص شفاف عشان الخلفية تبان */
-}
-
-.hero-description {
-  font-size: 1.1rem;
-  color: #4b5563;
-  line-height: 1.6;
-  margin-bottom: 32px;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media (min-width: 992px) {
-  .hero-description {
-    margin-left: 0;
-  }
-}
-
-/* ================= الأزرار ================= */
-.hero-buttons {
+/* --- 3. Left Side: Typography & Content --- */
+.hero-text-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  justify-content: center;
+  align-items: flex-start;
 }
 
-@media (min-width: 576px) {
-  .hero-buttons {
-    flex-direction: row;
-  }
-}
-
-@media (min-width: 992px) {
-  .hero-buttons {
-    justify-content: flex-start;
-  }
-}
-
-.btn-primary-gradient {
-  display: flex;
+.hero-pill-badge {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  background: linear-gradient(to right, #2563eb, #00B4D8);
-  color: white;
-  padding: 16px 32px;
+  background: rgba(38, 186, 212, 0.08);
+  border: 1px solid rgba(38, 186, 212, 0.2);
+  color: #26bad4;
+  padding: 8px 20px;
   border-radius: 50px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  text-decoration: none;
-  transition: transform 0.3s, box-shadow 0.3s;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(38, 186, 212, 0.1);
 }
 
-.btn-primary-gradient:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
-}
-
-.btn-secondary-outline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background-color: white;
-  color: #1f2937;
-  border: 2px solid #e5e7eb;
-  padding: 16px 32px;
-  border-radius: 50px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  text-decoration: none;
-  transition: all 0.3s;
-}
-
-.btn-secondary-outline:hover {
-  border-color: #00B4D8;
-  color: #00B4D8;
-}
-
-/* ================= الصور العائمة (Right Side Animation) ================= */
-.hero-visuals {
-  position: relative;
-  height: 500px;
-  display: none; /* مخفي في الموبايل */
-}
-
-@media (min-width: 992px) {
-  .hero-visuals {
-    display: block;
-  }
-}
-
-/* الدائرة الخلفية النابضة */
-.pulsing-circle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 400px;
-  height: 400px;
-  background: linear-gradient(to top right, #dbeafe, #ccfbf1);
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #26bad4;
   border-radius: 50%;
-  animation: pulse-slow 6s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(38, 186, 212, 0.7);
+  animation: pulsing-dot 2s infinite;
+}
+
+.hero-headline {
+  font-size: 4.2rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #0f172a;
+  margin-bottom: 20px;
+  letter-spacing: -1.5px;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #26bad4 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.hero-subtext {
+  font-size: 1.15rem;
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 35px;
+  max-width: 480px;
+}
+
+/* Buttons */
+.hero-action-group {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.hero-btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #26bad4;
+  color: white;
+  padding: 16px 35px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px rgba(38, 186, 212, 0.3);
+}
+
+.hero-btn-primary:hover {
+  transform: translateY(-3px);
+  background: #1fa4bd;
+  box-shadow: 0 15px 35px rgba(38, 186, 212, 0.4);
+}
+
+.hero-btn-secondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  color: #0f172a;
+  padding: 16px 35px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid #e2e8f0;
+  transition: 0.3s;
+}
+
+.hero-btn-secondary:hover {
+  border-color: #26bad4;
+  background: #f8fafc;
+}
+
+/* Trust Indicator */
+.hero-trust-indicator {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatars-group {
+  display: flex;
+  align-items: center;
+}
+
+.avatars-group img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid white;
+  object-fit: cover;
+  margin-left: -15px;
+}
+.avatars-group img:first-child { margin-left: 0; }
+
+.avatar-more {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: #f1f5f9;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin-left: -15px;
   z-index: 1;
 }
 
-/* كلاس عام للصور الطائرة */
-.floating-card {
-  position: absolute;
-  border-radius: 20px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  object-fit: cover;
-  z-index: 2;
-  border: 4px solid white;
+.trust-text {
+  display: flex;
+  flex-direction: column;
 }
 
-/* الصورة 1: اللابتوب (الكبيرة) */
-.float-1 {
-  width: 280px;
-  height: 280px;
+.stars { color: #f59e0b; display: flex; gap: 2px; }
+.trust-text span { font-size: 0.85rem; color: #64748b; font-weight: 600; margin-top: 3px;}
+
+
+/* --- 4. Right Side: Visuals (Glassmorphism UI) --- */
+.hero-visual-content {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.glass-composition {
+  position: relative;
+  width: 100%;
+  height: 500px;
+}
+
+/* Base style for all floating cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  overflow: hidden;
+}
+
+/* The big center laptop card */
+.main-card {
+  width: 320px;
+  padding: 15px;
   top: 50%;
   left: 50%;
-  margin-top: -140px; /* نص الطول */
-  margin-left: -140px; /* نص العرض */
-  transform: rotate(-6deg);
-  animation: float 4s ease-in-out infinite;
+  transform: translate(-50%, -50%);
+  z-index: 2;
 }
 
-/* الصورة 2: الموبايل (فوق يمين) */
-.float-2 {
-  width: 160px;
-  height: 160px;
-  top: 40px;
-  right: 40px;
-  transform: rotate(12deg);
-  animation: float 5s ease-in-out infinite 1s; /* تأخير 1 ثانية */
+.card-badge {
+  position: absolute;
+  top: 25px; left: 25px;
+  background: rgba(15, 23, 42, 0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(4px);
 }
 
-/* الصورة 3: البلايستيشن (تحت شمال) */
-.float-3 {
+.card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 15px;
+}
+
+.card-info h4 { margin: 0 0 5px; font-size: 1.2rem; color: #0f172a; font-weight: 800;}
+.card-price { display: flex; align-items: baseline; gap: 4px; color: #26bad4; }
+.card-price span { font-size: 1.5rem; font-weight: 900; }
+.card-price small { font-weight: 700; }
+
+/* Top Right Phone Card */
+.mini-card.top-right {
   width: 180px;
-  height: 180px;
-  bottom: 40px;
-  left: 40px;
-  transform: rotate(-15deg);
-  animation: float 6s ease-in-out infinite 0.5s;
+  top: 10%;
+  right: -20px;
+  padding: 10px;
+  z-index: 3;
+}
+.mini-card.top-right img { width: 100%; height: 120px; object-fit: cover; border-radius: 12px; }
+.mini-info { padding: 10px 5px 5px; }
+.mini-info h5 { margin: 0 0 2px; font-size: 0.95rem; font-weight: 800; color: #0f172a;}
+.mini-info span { font-size: 0.8rem; color: #10b981; font-weight: 700; background: #ecfdf5; padding: 2px 8px; border-radius: 6px;}
+
+/* Bottom Left Verified Badge */
+.mini-card.bottom-left {
+  bottom: 15%;
+  left: -10px;
+  padding: 15px 25px;
+  z-index: 3;
+  border-radius: 50px;
 }
 
-/* ================= Keyframes (الأنيميشن) ================= */
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--rotation)); }
-  50% { transform: translateY(-20px) rotate(var(--rotation)); }
+.verified-bubble {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 1rem;
 }
 
-@keyframes pulse-slow {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.5; }
+/* Decorative circle behind cards */
+.decor-circle {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  border: 2px dashed #e2e8f0;
+  z-index: 1;
+  animation: rotate-slow 20s linear infinite;
+}
+
+/* --- Animations --- */
+@keyframes pulsing-dot {
+  0% { box-shadow: 0 0 0 0 rgba(38, 186, 212, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(38, 186, 212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(38, 186, 212, 0); }
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(1); opacity: 0.15; }
+  100% { transform: scale(1.2); opacity: 0.25; }
+}
+
+@keyframes rotate-slow {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.float-animation-1 { animation: float-up-down 6s ease-in-out infinite; }
+.float-animation-2 { animation: float-up-down 5s ease-in-out infinite 1s; }
+.float-animation-3 { animation: float-up-down 7s ease-in-out infinite 2s; }
+
+@keyframes float-up-down {
+  0%, 100% { transform: translateY(0) translate(-50%, -50%); } /* للمركزية */
+  50% { transform: translateY(-15px) translate(-50%, -50%); }
+}
+
+/* استثناء للكروت اللي مش في المركز */
+.mini-card.top-right { animation: float-normal 5s ease-in-out infinite 1s; }
+.mini-card.bottom-left { animation: float-normal 6s ease-in-out infinite 2s; }
+
+@keyframes float-normal {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   📱 MOBILE RESPONSIVENESS 📱
+   ========================================= */
+@media (max-width: 992px) {
+  .hero-main-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+    padding-top: 40px;
+  }
+
+  .hero-text-content { align-items: center; }
+  .hero-headline { font-size: 3rem; }
+  .hero-subtext { margin: 0 auto 30px; }
+  .hero-action-group { flex-direction: column; width: 100%; max-width: 350px; }
+  
+  .glass-composition { height: 400px; transform: scale(0.9); }
+  .glow-1 { top: 0; right: 0; }
+}
+
+@media (max-width: 500px) {
+  .premium-hero-section { padding: 40px 0; }
+  .hero-headline { font-size: 2.3rem; }
+  .hero-btn-primary, .hero-btn-secondary { width: 100%; justify-content: center; }
+  
+  /* في الموبايل الصغير بنخفي الكروت الفرعية عشان الزحمة ونركز ع الكارت الرئيسي */
+  .mini-card { display: none; }
+  .decor-circle { width: 280px; height: 280px; }
+  .main-card { width: 280px; }
 }

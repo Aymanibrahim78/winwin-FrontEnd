@@ -1,0 +1,235 @@
+/* =========================================
+   🌟 SHIPPING PARTNERS PAGE UI 🌟
+   ========================================= */
+
+.shp-wrapper {
+  background-color: #f8fafc;
+  min-height: 100vh;
+  padding-bottom: 80px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.shp-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- HERO SECTION --- */
+.shp-hero {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.shp-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.shp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(38, 186, 212, 0.15);
+  color: #26bad4;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border: 1px solid rgba(38, 186, 212, 0.3);
+  margin-bottom: 20px;
+}
+
+.shp-hero h1 {
+  color: white;
+  font-size: 3rem;
+  font-weight: 900;
+  margin: 0 0 15px;
+  letter-spacing: -1px;
+}
+
+.shp-hero p {
+  color: #94a3b8;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Background Shapes */
+.shp-bg-shape { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 1; }
+.shape-1 { width: 300px; height: 300px; background: rgba(38, 186, 212, 0.2); top: -100px; left: -50px; }
+.shape-2 { width: 400px; height: 400px; background: rgba(16, 185, 129, 0.1); bottom: -150px; right: -50px; }
+
+/* --- BREADCRUMB --- */
+.shp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #64748b;
+  margin-bottom: 30px;
+}
+.shp-breadcrumb a { color: #26bad4; text-decoration: none; font-weight: 700; transition: 0.2s; }
+.shp-breadcrumb a:hover { color: #1d91a6; }
+.shp-breadcrumb .active { color: #0f172a; font-weight: 800; }
+
+/* --- INFO BANNER --- */
+.shp-info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: white;
+  padding: 25px 30px;
+  border-radius: 20px;
+  border: 1px solid #e0f9fc;
+  box-shadow: 0 10px 30px rgba(38, 186, 212, 0.05);
+  margin-bottom: 40px;
+}
+
+.shp-info-icon {
+  width: 55px; height: 55px;
+  background: #e0f9fc;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.shp-info-text h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.shp-info-text p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+/* --- GRID & CARDS --- */
+.shp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 30px;
+}
+
+.shp-card {
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+  transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.shp-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+  border-color: #e2e8f0;
+}
+
+.shp-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.shp-logo {
+  width: 65px; height: 65px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 900; font-family: 'Arial Black', sans-serif;
+}
+
+.shp-title-box h3 {
+  margin: 0 0 5px;
+  font-size: 1.3rem;
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.shp-status {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.8rem; font-weight: 700; color: #10b981;
+  background: #ecfdf5; padding: 4px 10px; border-radius: 50px;
+}
+
+.shp-desc {
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 25px;
+  flex: 1;
+}
+
+.shp-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 16px;
+  border: 1px solid #f1f5f9;
+}
+
+.shp-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.shp-visit-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  color: #0f172a;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.shp-card:hover .shp-visit-btn {
+  background: var(--hover-color, #26bad4);
+  border-color: var(--hover-color, #26bad4);
+  color: white;
+}
+
+/* --- SKELETON LOADER --- */
+@keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+.skeleton { background: #f1f5f9; background-image: linear-gradient(90deg, #f1f5f9 0px, #e2e8f0 40px, #f1f5f9 80px); background-size: 1000px 100%; animation: shimmer 2s infinite linear; }
+.skel-card { border-color: #f1f5f9 !important; box-shadow: none !important; }
+.skel-logo { width: 65px; height: 65px; border-radius: 18px; }
+.skel-title-box { flex: 1; }
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .shp-hero { padding: 50px 20px; }
+  .shp-hero h1 { font-size: 2.2rem; }
+  .shp-info-banner { flex-direction: column; padding: 20px; }
+  .shp-grid { grid-template-columns: 1fr; }
+}

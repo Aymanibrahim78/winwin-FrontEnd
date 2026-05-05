@@ -1,0 +1,156 @@
+/* =========================================
+   🌟 AI CHATBOT - PREMIUM UI/UX 🌟
+   ========================================= */
+
+/* الزرار العائم دايماً فوق */
+.chatbot-trigger-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f172a, #00B4D8);
+  color: white;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 180, 216, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999; /* 🌟 فوق أي حاجة في الموقع 🌟 */
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.chatbot-trigger-btn:hover { transform: scale(1.1) translateY(-5px); }
+.chatbot-trigger-btn.hidden { transform: scale(0); opacity: 0; pointer-events: none; }
+
+/* الستارة الشفافة اللي بتظهر ورا الشات في الموبايل */
+.chatbot-backdrop {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 99998;
+  display: none; /* هتظهر في الموبايل بس */
+}
+
+/* نافذة الشات بوت (Desktop) */
+.chatbot-window {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 400px;
+  height: 600px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 99999; /* 🌟 فوق أي حاجة 🌟 */
+  overflow: hidden;
+  transform: translateY(30px) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid #f1f5f9;
+}
+.chatbot-window.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
+
+/* الهيدر */
+.chatbot-header {
+  background: #ffffff;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+  z-index: 2;
+}
+.chatbot-header-info { display: flex; align-items: center; gap: 12px; }
+.bot-avatar { width: 42px; height: 42px; background: #e0f2fe; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.chatbot-header-info h3 { margin: 0; font-size: 1.1rem; color: #0f172a; font-weight: 800; }
+.chatbot-header-info p { margin: 0; font-size: 0.8rem; color: #10b981; font-weight: 700; }
+.close-bot-btn { background: transparent; border: none; cursor: pointer; color: #64748b; padding: 5px; transition: 0.2s; }
+.close-bot-btn:hover { color: #ef4444; transform: rotate(90deg); }
+.clear-chat-btn { background: transparent; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.75rem; font-weight: 700; color: #64748b; cursor: pointer; padding: 0 10px; transition: 0.2s;}
+.clear-chat-btn:hover { background: #f8fafc; color: #0f172a; }
+
+/* الرسايل */
+.chatbot-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #f8fafc;
+}
+.message-row { display: flex; gap: 10px; align-items: flex-end; }
+.user-row { flex-direction: row-reverse; }
+.msg-avatar { width: 28px; height: 28px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #64748b; flex-shrink: 0; }
+.user-row .msg-avatar { background: #00B4D8; color: white; }
+
+.msg-bubble {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+.msg-bubble.bot { background: #ffffff; color: #1e293b; border-bottom-left-radius: 4px; border: 1px solid #f1f5f9; }
+.msg-bubble.user { background: #00B4D8; color: white; border-bottom-right-radius: 4px; }
+.msg-attached-image { width: 100%; border-radius: 12px; object-fit: cover; }
+.msg-text { margin: 0; white-space: pre-wrap; font-weight: 500; }
+
+/* إدخال النص */
+.chatbot-input-area {
+  padding: 20px;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  z-index: 2;
+}
+.image-preview-container { position: relative; width: 70px; height: 70px; margin-bottom: 15px; border-radius: 12px; overflow: hidden; border: 2px solid #00B4D8; box-shadow: 0 4px 10px rgba(0,180,216,0.2); }
+.image-preview-container img { width: 100%; height: 100%; object-fit: cover; }
+.image-preview-container button { position: absolute; top: 4px; right: 4px; background: rgba(15, 23, 42, 0.7); color: white; border: none; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+.chatbot-form { display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 8px 12px; border-radius: 20px; border: 1px solid #e2e8f0; transition: 0.2s; }
+.chatbot-form:focus-within { border-color: #00B4D8; background: #ffffff; box-shadow: 0 0 0 4px rgba(0,180,216,0.1); }
+.attach-img-btn { background: transparent; border: none; padding: 8px; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.attach-img-btn:hover { background: #e2e8f0; color: #00B4D8; }
+.chatbot-form input[type="text"] { flex: 1; border: none; background: transparent; outline: none; padding: 10px 5px; font-size: 1rem; color: #0f172a; }
+.chatbot-form input[type="text"]::placeholder { color: #94a3b8; }
+.send-bot-btn { background: #00B4D8; color: white; border: none; width: 42px; height: 42px; border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+.send-bot-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+.send-bot-btn:not(:disabled):hover { background: #0f172a; transform: scale(1.05) rotate(-10deg); }
+
+/* =========================================
+   📱 MOBILE RESPONSIVENESS (Bottom Sheet) 📱
+   ========================================= */
+@media (max-width: 600px) {
+  .chatbot-backdrop { display: block; }
+  
+  .chatbot-window { 
+    width: 100%; 
+    height: 85vh; /* بياخد 85% من الشاشة من تحت */
+    right: 0; 
+    bottom: 0; 
+    border-radius: 30px 30px 0 0; /* حواف دائرية من فوق بس */
+    transform: translateY(100%); /* عشان يطلع من تحت لفوق */
+  }
+  
+  .chatbot-window.open { 
+    transform: translateY(0); 
+  }
+  
+  .chatbot-trigger-btn { 
+    right: 20px; 
+    bottom: 80px; 
+    width: 60px; 
+    height: 60px; 
+  }
+}

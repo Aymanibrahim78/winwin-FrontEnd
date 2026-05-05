@@ -3,32 +3,27 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import ProductCard from '../ProductCard/ProductCard';
 import ProductSkeleton from '../ProductCard/ProductSkeleton';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const ProductCardInHome = () => {
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState([]);
-  
-  // States الترقيم
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const pageSize = 8; 
 
   const apiUrl = import.meta.env.VITE_STRAPI_URL;
   const apiToken = import.meta.env.VITE_STRAPI_API_TOKEN;
 
   useEffect(() => {
     const fetchProducts = async () => {
-      setLoading(true); // ده هيشغل السكيلتون في مكان المنتجات بس
+      setLoading(true);
       try {
+        // بنجيب أحدث 8 منتجات بس عشان يملوا صفين في الديسكتوب (4x2)
         const response = await axios.get(
-          `${apiUrl}/api/products?populate=*&sort=createdAt:desc&pagination[page]=${currentPage}&pagination[pageSize]=${pageSize}`,
+          `${apiUrl}/api/products?populate=*&sort=createdAt:desc&pagination[limit]=8`,
           { headers: { Authorization: `Bearer ${apiToken}` } }
         );
         
         const strapiData = response.data.data;
-        const meta = response.data.meta.pagination; 
-        setTotalPages(meta.pageCount); 
 
         const formattedProducts = strapiData.map(item => {
              const attr = item.attributes;
@@ -57,9 +52,6 @@ const ProductCardInHome = () => {
 
         setProducts(formattedProducts);
         setLoading(false);
-        
-        // ❌ شيلنا سطر window.scrollTo عشان الصفحة تفضل ثابتة مكانها ❌
-
       } catch (error) {
         console.error("Error fetching products:", error);
         setLoading(false);
@@ -67,57 +59,46 @@ const ProductCardInHome = () => {
     };
 
     fetchProducts();
-  }, [currentPage, apiUrl, apiToken]); 
+  }, [apiUrl, apiToken]); 
 
   return (
     <section className="home-products-section">
-      <div className="section-header">
-        <h2 className="section-title">Recently Added <span className="highlight">Items</span></h2>
-        <a href="/market" className="view-all-link">View All</a>
-      </div>
-      
-      {/* الـ div ده مساحته ثابتة عشان لما الداتا تحمل السكيلتون يظهر مكانه 
-         فالمستخدم ما يحسش إن الصفحة "قصرت" وبعدين "طولت" (Layout Shift)
-      */}
-      <div className="products-grid" style={{ minHeight: '600px' }}>
-        {loading ? (
-            Array(pageSize).fill(0).map((_, index) => <ProductSkeleton key={index} />)
-        ) : products.length > 0 ? (
-            products.map((prod) => <ProductCard key={prod.id} product={prod} />)
-        ) : (
-            <div className="no-products">No products found.</div>
-        )}
-      </div>
-
-      {!loading && totalPages > 1 && (
-        <div className="pagination-container">
-          <button 
-            className="pagination-btn" 
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage(prev => prev - 1)}
-          >
-            <ChevronLeft size={20}/>
-          </button>
-
-          {[...Array(totalPages)].map((_, i) => (
-            <button 
-              key={i} 
-              className={`pagination-number ${currentPage === i + 1 ? 'active' : ''}`}
-              onClick={() => setCurrentPage(i + 1)}
-            >
-              {i + 1}
-            </button>
-          ))}
-
-          <button 
-            className="pagination-btn" 
-            disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage(prev => prev + 1)}
-          >
-            <ChevronRight size={20}/>
-          </button>
+      <div className="hp-grid-container">
+        
+        {/* 🌟 Header Section 🌟 */}
+        <div className="hp-grid-header">
+          <div className="hp-header-badge"><Sparkles size={16} /> Just Dropped</div>
+          <h2 className="hp-grid-title">Fresh Arrivals</h2>
+          <p className="hp-grid-subtitle">Discover the latest items added by our community today.</p>
         </div>
-      )}
+        
+        {/* 🌟 The Premium Grid 🌟 */}
+        <div className="hp-main-grid">
+          {loading ? (
+            // عرض 8 سكيلتونز أثناء التحميل ليطابق الشبكة
+            Array(8).fill(0).map((_, index) => (
+              <ProductSkeleton key={index} />
+            ))
+          ) : products.length > 0 ? (
+            // عرض الكروت الحقيقية
+            products.map((prod) => (
+              <ProductCard key={prod.id} product={prod} />
+            ))
+          ) : (
+            <div className="hp-empty-state">No fresh products available at the moment.</div>
+          )}
+        </div>
+
+        {/* 🌟 Bottom Action Button (بديل الترقيم) 🌟 */}
+        {!loading && products.length > 0 && (
+          <div className="hp-bottom-action">
+            <Link to="/market" className="hp-explore-btn">
+              Explore All Market <ArrowRight size={20} />
+            </Link>
+          </div>
+        )}
+
+      </div>
     </section>
   );
 };
