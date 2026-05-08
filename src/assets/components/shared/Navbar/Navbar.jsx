@@ -3,8 +3,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   Search, Home, Plus, User, ShoppingBag, 
-  MessageCircle, Heart, LogOut, AlertCircle, ChevronDown, Users, Loader2, Bell, Truck 
-} from 'lucide-react'; // 🌟 ضفنا Truck هنا
+  MessageCircle, Heart, LogOut, AlertCircle, ChevronDown, 
+  Users, Loader2, Bell, Truck, Bot, Navigation 
+} from 'lucide-react'; // 🌟 ضفنا Bot و Navigation
 import { useAuth } from '../../../../context/AuthContext';
 import axios from 'axios';
 import LoginModal from '../../shared/LoginModal/LoginModal'; 
@@ -22,14 +23,12 @@ const Navbar = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
 
-  // States الخاصة بالبحث والاقتراحات
   const [searchInput, setSearchInput] = useState('');
   const [suggestions, setSuggestions] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const suggestionRef = useRef(null); 
   
-  // 🌟 عدادات الشات والإشعارات 🌟
   const [unreadTotal, setUnreadTotal] = useState(0);
   const [notifUnread, setNotifUnread] = useState(0);
 
@@ -45,7 +44,6 @@ const Navbar = () => {
     }
   };
 
-  // 1. جلب بيانات المستخدم
   useEffect(() => {
     const fetchUserData = async () => {
       if (!currentUser) return;
@@ -63,64 +61,39 @@ const Navbar = () => {
                 const url = targetData.attributes?.url;
                 return url ? (url.startsWith('/') ? `${apiUrl}${url}` : url) : null;
             };
-
-            const strapiAvatar = getImg(attr.avatar);
-            setProfilePic(strapiAvatar || currentUser.photoURL);
-
-            if (!attr.phoneNumber || !attr.governorate) setIsProfileComplete(false);
-            else setIsProfileComplete(true);
+            setProfilePic(getImg(attr.avatar) || currentUser.photoURL);
+            setIsProfileComplete(!!attr.phoneNumber && !!attr.governorate);
         } else {
             setIsProfileComplete(false);
             setProfilePic(currentUser.photoURL);
         }
-      } catch (error) {
-        console.error("Navbar Fetch Error:", error);
-      }
+      } catch (error) { console.error("Navbar Fetch Error:", error); }
     };
     fetchUserData();
   }, [currentUser, apiUrl, apiToken, location.pathname]);
 
-  // 2. عداد رسائل الشات
   useEffect(() => {
-    if (!currentUser) {
-      setUnreadTotal(0);
-      return;
-    }
+    if (!currentUser) { setUnreadTotal(0); return; }
     const q = query(collection(db, "chats"), where("users", "array-contains", currentUser.uid));
     const unsubscribe = onSnapshot(q, (snapshot) => {
       let total = 0;
-      snapshot.forEach(doc => {
-        const chatData = doc.data();
-        total += (chatData[`unreadCount_${currentUser.uid}`] || 0);
-      });
+      snapshot.forEach(doc => { total += (doc.data()[`unreadCount_${currentUser.uid}`] || 0); });
       setUnreadTotal(total);
     });
     return () => unsubscribe();
   }, [currentUser]);
 
-  // 🌟 3. عداد الإشعارات الجديدة للمجتمع 🌟
   useEffect(() => {
-    if (!currentUser) {
-      setNotifUnread(0);
-      return;
-    }
-    const q = query(
-      collection(db, "notifications"), 
-      where("receiverUid", "==", currentUser.uid), 
-      where("isRead", "==", false)
-    );
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      setNotifUnread(snapshot.docs.length);
-    });
+    if (!currentUser) { setNotifUnread(0); return; }
+    const q = query(collection(db, "notifications"), where("receiverUid", "==", currentUser.uid), where("isRead", "==", false));
+    const unsubscribe = onSnapshot(q, (snapshot) => { setNotifUnread(snapshot.docs.length); });
     return () => unsubscribe();
   }, [currentUser]);
 
-  // 4. نظام الاقتراحات للبحث
   useEffect(() => {
     if (searchInput.trim().length >= 3) {
       setIsSearching(true);
       setShowSuggestions(true);
-      
       const timer = setTimeout(async () => {
         try {
           const res = await axios.get(
@@ -128,10 +101,9 @@ const Navbar = () => {
             { headers: { Authorization: `Bearer ${apiToken}` } }
           );
           setSuggestions(res.data.data);
-        } catch (error) { console.error("Error fetching suggestions", error); } 
+        } catch (error) { console.error(error); } 
         finally { setIsSearching(false); }
       }, 500); 
-
       return () => clearTimeout(timer);
     } else {
       setSuggestions([]);
@@ -164,8 +136,7 @@ const Navbar = () => {
 
   const getSuggestionImage = (imgData) => {
     try {
-      const targetData = Array.isArray(imgData?.data) ? imgData.data[0] : imgData?.data;
-      const url = targetData?.attributes?.url;
+      const url = (Array.isArray(imgData?.data) ? imgData.data[0] : imgData?.data)?.attributes?.url;
       if (!url) return "https://via.placeholder.com/50";
       return url.startsWith('http') ? url : `${apiUrl}${url}`;
     } catch { return "https://via.placeholder.com/50"; }
@@ -179,9 +150,7 @@ const Navbar = () => {
           <div className="sugg-loading"><Loader2 size={24} className="animate-spin text-primary" /></div>
         ) : suggestions.length > 0 ? (
           suggestions.map(prod => (
-            <div key={prod.id} className="sugg-item" onMouseDown={() => { 
-                navigate(`/product/${prod.id}`); setSearchInput(''); setShowSuggestions(false); 
-              }}>
+            <div key={prod.id} className="sugg-item" onMouseDown={() => { navigate(`/product/${prod.id}`); setSearchInput(''); setShowSuggestions(false); }}>
               <img src={getSuggestionImage(prod.attributes.images)} alt={prod.attributes.title} />
               <div className="sugg-details">
                 <h4 className="sugg-title">{prod.attributes.title}</h4>
@@ -211,12 +180,12 @@ const Navbar = () => {
       )}
 
       {/* =========================================
-          DESKTOP HEADER
+          🌟 DESKTOP HEADER 🌟
           ========================================= */}
       <header className="header-desktop">
         
-        <Link to="/" className="logo-container" style={{ display: 'flex', alignItems: 'center' }}>
-          <img src="https://i.top4top.io/p_3707p8j3x1.png" alt="Site Logo" style={{ height: '40px', objectFit: 'contain' }} />
+        <Link to="/home" className="logo-container" style={{ display: 'flex', alignItems: 'center' }}>
+          <img src="https://i.top4top.io/p_3707p8j3x1.png" alt="WinWin Logo" style={{ height: '38px', objectFit: 'contain' }} />
         </Link>
 
         <form className="search-bar-container" ref={suggestionRef} onSubmit={handleSearchSubmit}>
@@ -236,25 +205,39 @@ const Navbar = () => {
 
         <div className="nav-actions">
            
-           {/* 🌟 أيقونة الشحن في الديسكتوب 🌟 */}
+           {/* 🌟 1. Copilot AI 🌟 */}
+           <Link to="/copilot" className={`icon-btn ${isActive('/copilot')}`} title="WinWin Copilot">
+              <Bot size={22} color="#6366f1" />
+           </Link>
+
+           {/* 🌟 2. WinWin Fleet 🌟 */}
+           <Link to="/fleet" className={`icon-btn ${isActive('/fleet')}`} title="WinWin Fleet">
+              <Navigation size={22} color="#f59e0b" />
+           </Link>
+
+           {/* 🌟 3. Shipping Partners 🌟 */}
            <Link to="/shipping" className={`icon-btn ${isActive('/shipping')}`} title="Shipping Partners">
               <Truck size={22} />
            </Link>
 
+           {/* 🌟 4. Community 🌟 */}
            <Link to="/community" className={`icon-btn ${isActive('/community')}`} title="Community">
               <Users size={22} />
            </Link>
 
+           {/* 🌟 5. Notifications 🌟 */}
            <Link to="/notifications" className={`icon-btn ${isActive('/notifications')}`} onClick={handleAuth} title="Notifications">
               <Bell size={22} />
               {notifUnread > 0 && <span className="badge">{notifUnread}</span>}
            </Link>
 
+           {/* 🌟 6. Chat 🌟 */}
            <Link to="/chat" className={`icon-btn ${isActive('/chat')}`} onClick={handleAuth} title="Chat">
               <MessageCircle size={22} />
               {unreadTotal > 0 && <span className="badge">{unreadTotal}</span>}
            </Link>
 
+           {/* 🌟 7. User Menu & Auth 🌟 */}
            {!currentUser ? (
                 <Link to="/login" className="btn-login-desktop">Login</Link>
             ) : (
@@ -279,6 +262,7 @@ const Navbar = () => {
                 </div>
             )}
 
+           {/* 🌟 8. Sell Button 🌟 */}
            <Link to="/sell" className="btn-sell" onClick={handleAuth}>
               <Plus size={18} /> <span>Sell</span>
            </Link>
@@ -286,16 +270,15 @@ const Navbar = () => {
       </header>
 
       {/* =========================================
-          MOBILE HEADER
+          🌟 MOBILE HEADER (TOP) 🌟
           ========================================= */}
       <div className="header-mobile-top">
-         {/* 🌟 أيقونة الشحن للموبايل 🌟 */}
-         <Link to="/shipping" className={`mobile-top-icon-btn ${isActive('/shipping')}`} title="Shipping Partners">
-            <Truck size={20} />
+         <Link to="/copilot" className={`mobile-top-icon-btn ${isActive('/copilot')}`} title="Copilot AI">
+            <Bot size={20} color="#6366f1" />
          </Link>
 
-         <Link to="/community" className={`mobile-top-icon-btn ${isActive('/community')}`}>
-            <Users size={20} />
+         <Link to="/fleet" className={`mobile-top-icon-btn ${isActive('/fleet')}`} title="WinWin Fleet">
+            <Navigation size={20} color="#f59e0b" />
          </Link>
 
          <Link to="/notifications" className={`mobile-top-icon-btn ${isActive('/notifications')}`} onClick={handleAuth}>
@@ -321,11 +304,11 @@ const Navbar = () => {
       </div>
 
       {/* =========================================
-          MOBILE BOTTOM NAV
+          🌟 MOBILE BOTTOM NAV 🌟
           ========================================= */}
       <nav className="mobile-bottom-nav">
         <div className="nav-grid">
-            <Link to="/" className={`nav-item ${isActive('/')}`}><Home size={24} strokeWidth={isActive('/') ? 2.5 : 2} /><span>Home</span></Link>
+            <Link to="/home" className={`nav-item ${isActive('/home')}`}><Home size={24} strokeWidth={isActive('/home') ? 2.5 : 2} /><span>Home</span></Link>
             
             <Link to="/chat" className={`nav-item ${isActive('/chat')}`} onClick={handleAuth}>
                 <div style={{position: 'relative'}}>
@@ -339,8 +322,8 @@ const Navbar = () => {
                 <div className="fab-button"><Plus size={32} strokeWidth={3} /></div>
             </Link>
 
-            <Link to="/saved" className={`nav-item ${isActive('/saved')}`} onClick={handleAuth}>
-                <Heart size={24} strokeWidth={isActive('/saved') ? 2.5 : 2} /><span>Saved</span>
+            <Link to="/community" className={`nav-item ${isActive('/community')}`}>
+                <Users size={24} strokeWidth={isActive('/community') ? 2.5 : 2} /><span>Community</span>
             </Link>
 
             <Link to={currentUser ? "/ProfileDetails" : "/login"} className={`nav-item ${isActive('/ProfileDetails') || isActive('/login') ? 'active' : ''}`}>

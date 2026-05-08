@@ -5,21 +5,22 @@ const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 const genAI = new GoogleGenerativeAI(apiKey);
 
 // ==========================================
-// 1. دالة التوليد التلقائي لتفاصيل المنتج (Smart Auto-fill)
+// 1. دالة التوليد التلقائي لتفاصيل المنتج (Smart Auto-fill & Price Estimator)
 // ==========================================
 export const generateProductDetails = async (rawText) => {
   try {
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
-    // 🌟 البرومبت المزدوج اللغة (Bilingual Prompt) 🌟
+    // 🌟 البرومبت المزدوج اللغة مع ميزة تسعير المنتج 🌟
     const prompt = `
-    You are an expert e-commerce copywriter.
+    You are an expert e-commerce copywriter and market analyst in Egypt.
     Analyze the language of this raw user input: "${rawText}"
     
     CRITICAL INSTRUCTION:
     1. If the input is in Arabic, write the "title", "description", and "specifications" in Arabic.
     2. If the input is in English, write them in English.
-    3. However, "category" and "condition" MUST ALWAYS remain in exact English words from the provided lists.
+    3. "category" and "condition" MUST ALWAYS remain in exact English words from the provided lists.
+    4. Estimate a fair market price (suggestedPrice) in Egyptian Pounds (EGP) based on the item and its condition.
     
     You MUST return ONLY a valid JSON object. Do not wrap it in \`\`\`json markdown blocks. Do not add any conversational text.
     
@@ -31,7 +32,8 @@ export const generateProductDetails = async (rawText) => {
       "condition": "Guess the condition (choose ONLY from: New, Like New, Good, Fair). Default to 'Good' if not mentioned.",
       "specifications": [
         { "key": "e.g., Brand, Color, RAM (in the detected language)", "value": "e.g., Apple, Black, 8GB (in the detected language)" }
-      ]
+      ],
+      "suggestedPrice": integer (e.g., 15000) representing a fair estimated market value in EGP. Return null if it's completely impossible to guess.
     }
     `;
 

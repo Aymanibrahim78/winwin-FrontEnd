@@ -25,6 +25,10 @@ import FAQ from './assets/Pages/FAQ/FAQ'
 import Community from './assets/Pages/Community/Community'
 import Notifications from './assets/Pages/Notifications/Notifications'
 import Shipping from './assets/Pages/Shipping/Shipping'
+import WinWinFleet from './assets/Pages/WinWinFleet/WinWinFleet'
+import LandingPage from './assets/Pages/LandingPage/LandingPage'
+import WinWinCopilot from './assets/Pages/WinWinCopilot/WinWinCopilot'
+import CopilotPromoModal from './assets/components/CopilotPromoModal/CopilotPromoModal'
 
 import Chat from './assets/Pages/Chat/Chat'
 import { Route, Routes } from 'react-router'
@@ -43,11 +47,13 @@ function App() {
   
   <Navbar/>
 <SmartChatbot/>
+<CopilotPromoModal/>
 
 
 
 <Routes>
- <Route path='/' element={<HomePage/>}/> 
+
+ {/* <Route path='/' element={<HomePage/>}/>  */}
 <Route path='/home' element={<HomePage/>}/>
 <Route path="/product/:id" element={<ProductDetails />} />
 <Route path="/sell" element={<AddProduct />} />
@@ -78,6 +84,9 @@ function App() {
 
 
 <Route path="/Shipping" element={<Shipping />} />
+<Route path="/Fleet" element={<WinWinFleet />} />
+<Route path="/" element={<LandingPage />} />
+<Route path="/copilot" element={<WinWinCopilot />} />
 
 </Routes>
 

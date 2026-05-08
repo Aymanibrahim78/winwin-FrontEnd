@@ -1,166 +1,137 @@
 /* =========================================
-   🌟 404 Not Found (Space/Glitch Theme) 🌟
+   🌟 404 Not Found (WinWin Theme) 🌟
    ========================================= */
 
 .nf-wrapper {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+  /* خلينا الطول min-height عشان لو الشاشة كبيرة يملأها، ولو صغيرة يعمل سكرول عادي للفوتر */
+  min-height: calc(100vh - 80px); 
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+  background-color: #f8fafc; /* نفس لون خلفية الموقع */
   font-family: 'Plus Jakarta Sans', sans-serif;
-  color: white;
+  padding: 60px 20px;
 }
 
-/* --- 🌌 Particles Animation --- */
-.nf-particles {
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.nf-particle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #00B4D8;
-  border-radius: 50%;
-  box-shadow: 0 0 10px #00B4D8, 0 0 20px #00B4D8;
-  animation: floatUp infinite linear;
-}
-
-/* توزيع عشوائي للنجوم بالـ CSS السحري */
-.nf-particle:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
-.nf-particle:nth-child(2) { left: 20%; animation-duration: 12s; animation-delay: 2s; width: 6px; height: 6px; }
-.nf-particle:nth-child(3) { left: 30%; animation-duration: 10s; animation-delay: 4s; }
-.nf-particle:nth-child(4) { left: 40%; animation-duration: 15s; animation-delay: 1s; }
-.nf-particle:nth-child(5) { left: 50%; animation-duration: 9s; animation-delay: 3s; width: 3px; height: 3px; }
-.nf-particle:nth-child(6) { left: 60%; animation-duration: 11s; animation-delay: 5s; }
-.nf-particle:nth-child(7) { left: 70%; animation-duration: 14s; animation-delay: 2s; }
-.nf-particle:nth-child(8) { left: 80%; animation-duration: 10s; animation-delay: 6s; width: 5px; height: 5px; }
-.nf-particle:nth-child(9) { left: 90%; animation-duration: 13s; animation-delay: 1s; }
-.nf-particle:nth-child(10) { left: 15%; animation-duration: 16s; animation-delay: 4s; }
-/* تكرار للباقي لضمان كثافة النجوم */
-.nf-particle:nth-child(n+11) { background: #6366f1; box-shadow: 0 0 10px #6366f1; left: calc(5% * var(--i)); }
-
-@keyframes floatUp {
-  0% { transform: translateY(100vh) scale(0); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
-}
-
-/* --- 🚀 Floating Icons --- */
-.nf-floating-icon {
-  position: absolute;
-  z-index: 2;
-  animation: hoverFloat 6s infinite ease-in-out;
-}
-.nf-floating-icon.left { top: 20%; left: 15%; animation-delay: 0s; transform: rotate(-20deg); }
-.nf-floating-icon.right { bottom: 20%; right: 15%; animation-delay: 3s; transform: rotate(20deg); }
-
-@keyframes hoverFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(10deg); }
-}
-
-/* --- 🛸 Main Content --- */
 .nf-container {
-  position: relative;
-  z-index: 10;
   text-align: center;
-  perspective: 1000px;
+  max-width: 600px;
+  animation: fadeInPop 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.nf-glitch-text {
+/* --- Visual Area (404 + Icon) --- */
+.nf-visual {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 30px;
+}
+
+.nf-404-text {
   font-size: 12rem;
   font-weight: 900;
   margin: 0;
   line-height: 1;
-  background: linear-gradient(135deg, #00B4D8 0%, #6366f1 100%);
+  letter-spacing: -8px;
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  transition: transform 0.1s ease-out, text-shadow 0.1s ease-out;
+  user-select: none; /* عشان العميل ميعملش سيلكت للرقم */
 }
 
-.nf-glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 40px;
-  border-radius: 24px;
-  max-width: 500px;
-  margin: -30px auto 0;
-  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
-  position: relative;
-  z-index: 11;
+.nf-icon-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #00B4D8;
+  padding: 25px;
+  border-radius: 50%;
+  box-shadow: 0 20px 40px rgba(0, 180, 216, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatBox 3s ease-in-out infinite;
 }
 
-.nf-glass-card h2 {
+/* --- Text Content --- */
+.nf-content h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0f172a;
   margin: 0 0 15px;
-  font-size: 1.8rem;
-  color: #f8fafc;
+  letter-spacing: -0.5px;
 }
 
-.nf-glass-card p {
-  color: #94a3b8;
+.nf-content p {
+  font-size: 1.1rem;
+  color: #64748b;
   line-height: 1.6;
-  margin-bottom: 30px;
-  font-size: 1.05rem;
+  margin: 0 0 40px;
 }
 
-/* --- 🔘 Actions --- */
+/* --- Actions --- */
 .nf-actions {
   display: flex;
-  gap: 15px;
   justify-content: center;
+  gap: 15px;
 }
 
 .nf-btn-primary, .nf-btn-secondary {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 14px 24px;
+  padding: 14px 28px;
   border-radius: 14px;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s ease;
   border: none;
 }
 
 .nf-btn-primary {
   background: #00B4D8;
   color: white;
-  box-shadow: 0 10px 20px rgba(0, 180, 216, 0.2);
+  box-shadow: 0 10px 20px rgba(0, 180, 216, 0.25);
 }
 
 .nf-btn-primary:hover {
-  background: #0096b4;
+  background: #0284c7;
   transform: translateY(-3px);
-  box-shadow: 0 15px 25px rgba(0, 180, 216, 0.4);
+  box-shadow: 0 15px 25px rgba(0, 180, 216, 0.35);
 }
 
 .nf-btn-secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: white;
+  color: #0f172a;
+  border: 2px solid #e2e8f0;
 }
 
 .nf-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.2);
+  border-color: #cbd5e1;
+  background: #f1f5f9;
   transform: translateY(-3px);
 }
 
-/* --- 📱 Mobile Responsiveness --- */
+/* --- Animations --- */
+@keyframes fadeInPop {
+  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes floatBox {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, -65%); }
+}
+
+/* --- Mobile Responsiveness --- */
 @media (max-width: 768px) {
-  .nf-glitch-text { font-size: 8rem; margin-bottom: 20px; }
-  .nf-glass-card { padding: 30px 20px; margin: 0 20px; }
-  .nf-actions { flex-direction: column; }
-  .nf-btn-primary, .nf-btn-secondary { width: 100%; justify-content: center; }
-  .nf-floating-icon { display: none; /* إخفاء الأيقونات الطائرة في الموبايل لتوفير المساحة */ }
+  .nf-404-text { font-size: 8rem; }
+  .nf-icon-wrapper { padding: 15px; }
+  .nf-icon-wrapper svg { width: 50px; height: 50px; }
+  .nf-content h2 { font-size: 1.6rem; }
+  .nf-actions { flex-direction: column; gap: 12px; }
+  .nf-btn-primary, .nf-btn-secondary { width: 100%; }
 }

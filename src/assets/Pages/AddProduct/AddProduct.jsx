@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { 
-  Wand2, Loader2, UploadCloud, X, Plus, Save, ArrowLeft, CheckCircle, AlertCircle
+  Wand2, Loader2, UploadCloud, X, Plus, Save, ArrowLeft, CheckCircle, AlertCircle, Sparkles
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext'; 
 import { categories } from '../../../Data/categoriesData'; 
@@ -16,7 +16,6 @@ const AddProduct = () => {
   const apiUrl = import.meta.env.VITE_STRAPI_URL;
   const apiToken = import.meta.env.VITE_STRAPI_API_TOKEN;
 
-  // 🌟 State المودال البديل للـ Alert 🌟
   const [alertModal, setAlertModal] = useState({ show: false, type: '', title: '', message: '', onConfirm: null });
 
   const [sellerStrapiId, setSellerStrapiId] = useState(null);
@@ -24,6 +23,9 @@ const AddProduct = () => {
 
   const [aiPrompt, setAiPrompt] = useState('');
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+  
+  // 🌟 State السعر المقترح من الذكاء الاصطناعي 🌟
+  const [suggestedPrice, setSuggestedPrice] = useState(null);
 
   const [formData, setFormData] = useState({
     title: '', price: '', category: '', condition: '', description: '', specifications: []
@@ -34,7 +36,6 @@ const AddProduct = () => {
 
   const conditionsList = ["New", "Like New", "Good", "Fair"];
 
-  // 1. جلب بيانات التاجر
   useEffect(() => {
     const fetchSellerId = async () => {
       if (!currentUser) return;
@@ -59,7 +60,7 @@ const AddProduct = () => {
     fetchSellerId();
   }, [currentUser, apiUrl, apiToken, navigate]);
 
-  // 2. دالة الـ AI
+  // 🌟 تحديث دالة الـ AI عشان تستقبل السعر المقترح 🌟
   const handleAIGenerate = async () => {
     if (!aiPrompt.trim()) {
       setAlertModal({ show: true, type: 'error', title: 'Missing Info', message: 'Please type a short description first!' });
@@ -67,6 +68,8 @@ const AddProduct = () => {
     }
     
     setIsGeneratingAI(true);
+    setSuggestedPrice(null); // تصفير السعر القديم
+    
     try {
       const generatedData = await generateProductDetails(aiPrompt);
       setFormData({
@@ -77,6 +80,12 @@ const AddProduct = () => {
         condition: generatedData.condition || formData.condition,
         specifications: generatedData.specifications || []
       });
+      
+      // استقبال السعر المقترح لو الـ AI رجعه
+      if (generatedData.suggestedPrice) {
+        setSuggestedPrice(generatedData.suggestedPrice);
+      }
+
       setAiPrompt('');
       setAlertModal({ show: true, type: 'success', title: 'Magic Applied! ✨', message: 'Fields have been auto-filled successfully.' });
     } catch (error) {
@@ -89,7 +98,6 @@ const AddProduct = () => {
     }
   };
 
-  // 3. التعديلات اليدوية
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
   const handleAddSpec = () => setFormData({ ...formData, specifications: [...formData.specifications, { key: '', value: '' }] });
   const handleSpecChange = (index, field, value) => {
@@ -114,7 +122,6 @@ const AddProduct = () => {
     setImagePreviews(prev => prev.filter((_, i) => i !== index));
   };
 
-  // 4. حفظ المنتج (الدالة المحدثة 🌟)
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -132,11 +139,10 @@ const AddProduct = () => {
     try {
       let uploadedImageIds = [];
 
-      // 🌟 الخطوة 1: رفع كل الصور لـ Strapi 🌟
       if (selectedFiles.length > 0) {
         const imageFormData = new FormData();
         selectedFiles.forEach(file => {
-          imageFormData.append('files', file); // هنا بنضيف كل الملفات تحت نفس المفتاح 'files'
+          imageFormData.append('files', file); 
         });
 
         const uploadRes = await axios.post(`${apiUrl}/api/upload`, imageFormData, {
@@ -146,26 +152,23 @@ const AddProduct = () => {
           }
         });
         
-        // استخراج مصفوفة الأيديهات (IDs) من النتيجة
         uploadedImageIds = uploadRes.data.map(img => img.id);
       }
 
-      // 🌟 الخطوة 2: تجهيز الداتا لـ Strapi 🌟
       const payload = {
         data: {
           title: formData.title,
-          price: Number(formData.price), // تأكيد السعر كرقم
+          price: Number(formData.price), 
           description: formData.description,
           category: formData.category,
           condition: formData.condition,
-          isSold: false, // قيمة افتراضية
+          isSold: false, 
           specifications: formData.specifications,
-          seller: sellerStrapiId, // ربط التاجر
-          images: uploadedImageIds // إرفاق مصفوفة الصور
+          seller: sellerStrapiId, 
+          images: uploadedImageIds 
         }
       };
 
-      // 🌟 الخطوة 3: إرسال المنتج النهائي 🌟
       await axios.post(`${apiUrl}/api/products`, payload, {
         headers: { Authorization: `Bearer ${apiToken}` }
       });
@@ -176,7 +179,6 @@ const AddProduct = () => {
       });
 
     } catch (error) {
-      // 🌟 كاشف الأخطاء هيطبع المشكلة بالظبط في الكونسول 🌟
       const strapiError = error.response?.data?.error;
       console.error("❌ Submit Error Details:", strapiError || error);
       
@@ -197,7 +199,6 @@ const AddProduct = () => {
   return (
     <div className="ap-wrapper">
       
-      {/* 🌟 Custom Modal UI 🌟 */}
       {alertModal.show && (
         <div className="pd-modal-overlay" onClick={() => setAlertModal({...alertModal, show: false})}>
           <div className="pd-modal-content animate-pop" onClick={e => e.stopPropagation()}>
@@ -226,15 +227,14 @@ const AddProduct = () => {
           <p>Fill in the details below to list your item on the marketplace.</p>
         </div>
 
-        {/* AI Box */}
         <div className="ap-ai-box">
           <div className="ai-box-header">
             <Wand2 size={20} color="#8b5cf6" />
-            <h3>AI Auto-Fill (Optional)</h3>
+            <h3>AI Auto-Fill & Price Estimator</h3>
           </div>
-          <p className="ai-hint">Lazy to write? Describe your item briefly and let our AI generate details!</p>
+          <p className="ai-hint">Lazy to write? Describe your item briefly and let our AI generate details and estimate the market price!</p>
           <textarea 
-            placeholder="E.g., selling my old iphone 13 pro max, 256gb blue..."
+            placeholder="E.g., selling my old iphone 13 pro max, 256gb blue in perfect condition..."
             value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} rows="3"
           />
           <button className="ai-generate-btn" onClick={handleAIGenerate} disabled={isGeneratingAI || !aiPrompt.trim()}>
@@ -243,7 +243,6 @@ const AddProduct = () => {
           </button>
         </div>
 
-        {/* Form */}
         <form className="ap-form-card" onSubmit={handleSubmit}>
           
           <div className="ap-row">
@@ -251,9 +250,21 @@ const AddProduct = () => {
               <label>Product Title *</label>
               <input type="text" name="title" value={formData.title} onChange={handleChange} required placeholder="E.g., iPhone 13 Pro Max 256GB" />
             </div>
-            <div className="ap-group flex-1">
+            
+            <div className="ap-group flex-1" style={{ position: 'relative' }}>
               <label>Price (EGP) *</label>
               <input type="number" name="price" value={formData.price} onChange={handleChange} required placeholder="0.00" min="0" />
+              
+              {/* 🌟 السعر المقترح بيظهر هنا 🌟 */}
+              {suggestedPrice && (
+                <div 
+                  className="ai-price-badge" 
+                  onClick={() => setFormData({ ...formData, price: suggestedPrice })}
+                  title="Click to apply this price"
+                >
+                  <Sparkles size={14} /> AI Suggests: ~{suggestedPrice} EGP
+                </div>
+              )}
             </div>
           </div>
 
@@ -279,7 +290,6 @@ const AddProduct = () => {
             <textarea name="description" value={formData.description} onChange={handleChange} required rows="5" placeholder="Describe the item..."></textarea>
           </div>
 
-          {/* Specs */}
           <div className="ap-specs-section">
             <div className="specs-header">
               <label>Specifications (Optional)</label>
@@ -296,7 +306,6 @@ const AddProduct = () => {
             ))}
           </div>
 
-          {/* Images */}
           <div className="ap-group">
             <label>Product Images *</label>
             <div className="image-upload-area">

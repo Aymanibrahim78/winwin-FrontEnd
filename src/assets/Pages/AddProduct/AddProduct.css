@@ -158,3 +158,31 @@
   .spec-row { flex-wrap: wrap; }
   .spec-row input { min-width: 40%; }
 }
+
+/* 🌟 AI Price Suggestion Badge 🌟 */
+.ai-price-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+  color: #6366f1;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-top: 8px;
+  cursor: pointer;
+  border: 1px dashed #c7d2fe;
+  transition: all 0.2s ease-in-out;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  white-space: nowrap;
+}
+
+.ai-price-badge:hover {
+  background: linear-gradient(135deg, #c7d2fe, #ddd6fe);
+  color: #4f46e5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.15);
+}
